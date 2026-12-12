@@ -1,0 +1,13 @@
+{
+  "id": "./index.html",
+  "name": "网约车：下一站，安家",
+  "short_name": "下一站安家",
+  "description": "3D 开放世界都市网约车经营与后座百态故事独立游戏",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["games", "simulation"]
+}

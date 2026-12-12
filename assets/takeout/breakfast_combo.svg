@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-bk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7E6"/>
+      <stop offset="55%" stop-color="#FFE9C7"/>
+      <stop offset="100%" stop-color="#FCD9A8"/>
+    </linearGradient>
+    <radialGradient id="glow-bk" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF7E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-bk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3D2A2"/>
+      <stop offset="100%" stop-color="#E2B275"/>
+    </linearGradient>
+    <linearGradient id="plate-bk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#ECE4D8"/>
+    </linearGradient>
+    <linearGradient id="bun-top" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="55%" stop-color="#F7E3B8"/>
+      <stop offset="100%" stop-color="#D99443"/>
+    </linearGradient>
+    <linearGradient id="bun-crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E29B42"/>
+      <stop offset="100%" stop-color="#B9651E"/>
+    </linearGradient>
+    <linearGradient id="cup-bk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F1EAE0"/>
+      <stop offset="100%" stop-color="#DCD0C0"/>
+    </linearGradient>
+    <linearGradient id="soy-bk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9EB"/>
+      <stop offset="100%" stop-color="#F3DFB6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-bk)"/>
+  <rect width="480" height="300" fill="url(#glow-bk)"/>
+  <circle cx="88" cy="54" r="76" fill="#FFFFFF" opacity="0.26"/>
+  <circle cx="412" cy="48" r="54" fill="#F97316" opacity="0.08"/>
+
+  <!-- Warm tabletop -->
+  <path d="M0 212 Q240 198 480 212 L480 300 L0 300 Z" fill="url(#table-bk)"/>
+  <path d="M0 212 Q240 198 480 212" fill="none" stroke="#FFF4DF" stroke-width="2" opacity="0.7"/>
+
+  <!-- Soy milk bowl (left) -->
+  <ellipse cx="132" cy="232" rx="68" ry="18" fill="#B77D3D" opacity="0.28"/>
+  <path d="M74 156 C74 214 96 232 132 232 C168 232 190 214 190 156 Z" fill="url(#cup-bk)" stroke="#D4C4B0" stroke-width="2"/>
+  <ellipse cx="132" cy="156" rx="58" ry="17" fill="#FFFDF9" stroke="#D8C9B6" stroke-width="2"/>
+  <ellipse cx="132" cy="157" rx="50" ry="13" fill="url(#soy-bk)"/>
+  <ellipse cx="122" cy="154" rx="22" ry="5" fill="#FFFFFF" opacity="0.55"/>
+  <!-- Ceramic blue stripe -->
+  <path d="M78 176 Q132 190 186 176" fill="none" stroke="#5B8FB9" stroke-width="3.5" opacity="0.55"/>
+  <path d="M84 192 Q132 204 180 192" fill="none" stroke="#5B8FB9" stroke-width="2" opacity="0.35"/>
+
+  <!-- Steam over soy milk -->
+  <path d="M112 134 C104 116 122 104 114 86" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M134 128 C126 108 144 96 136 74" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M156 136 C148 118 164 108 156 90" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.62"/>
+
+  <!-- Shengjian plate (right) -->
+  <ellipse cx="322" cy="242" rx="122" ry="28" fill="#A5692B" opacity="0.26"/>
+  <ellipse cx="322" cy="224" rx="124" ry="38" fill="url(#plate-bk)" stroke="#DDD3C5" stroke-width="2.5"/>
+  <ellipse cx="322" cy="222" rx="96" ry="26" fill="#F8F3EB" stroke="#E5DDD0" stroke-width="1.5"/>
+
+  <!-- Back bun -->
+  <g transform="translate(322,168)">
+    <ellipse cx="0" cy="26" rx="44" ry="13" fill="#B8762D" opacity="0.24"/>
+    <path d="M-40 16 C-42 -16 -22 -30 0 -30 C22 -30 42 -16 40 16 C40 26 24 31 0 31 C-24 31 -40 26 -40 16 Z" fill="url(#bun-top)" stroke="#C9873C" stroke-width="1.8"/>
+    <path d="M-38 14 C-26 24 26 24 38 14 C36 25 22 30 0 30 C-22 30 -36 25 -38 14 Z" fill="url(#bun-crust)"/>
+    <path d="M-8 -26 Q0 -19 8 -26" fill="none" stroke="#D29A52" stroke-width="2" stroke-linecap="round"/>
+    <!-- Sesame & scallion -->
+    <ellipse cx="-14" cy="-14" rx="3" ry="1.6" fill="#2A2420" transform="rotate(-20 -14 -14)"/>
+    <ellipse cx="10" cy="-16" rx="3" ry="1.6" fill="#2A2420" transform="rotate(15 10 -16)"/>
+    <ellipse cx="2" cy="-8" rx="3" ry="1.6" fill="#F5E5C0" transform="rotate(-10 2 -8)"/>
+    <ellipse cx="-6" cy="-18" rx="4" ry="2.2" fill="#22A05B" transform="rotate(12 -6 -18)"/>
+    <ellipse cx="14" cy="-9" rx="4.5" ry="2.2" fill="#1E8E4E" transform="rotate(-18 14 -9)"/>
+  </g>
+
+  <!-- Front-left bun -->
+  <g transform="translate(274,198)">
+    <ellipse cx="0" cy="28" rx="46" ry="13" fill="#9E6222" opacity="0.26"/>
+    <path d="M-42 16 C-44 -17 -23 -32 0 -32 C23 -32 44 -17 42 16 C42 26 25 32 0 32 C-25 32 -42 26 -42 16 Z" fill="url(#bun-top)" stroke="#C9873C" stroke-width="1.8"/>
+    <path d="M-40 14 C-26 25 26 25 40 14 C38 26 22 31 0 31 C-22 31 -38 26 -40 14 Z" fill="url(#bun-crust)"/>
+    <ellipse cx="-16" cy="-12" rx="12" ry="6" fill="#FFFFFF" opacity="0.35" transform="rotate(-22 -16 -12)"/>
+    <ellipse cx="-10" cy="-16" rx="3.2" ry="1.7" fill="#26211D" transform="rotate(-15 -10 -16)"/>
+    <ellipse cx="12" cy="-14" rx="3.2" ry="1.7" fill="#26211D" transform="rotate(24 12 -14)"/>
+    <ellipse cx="4" cy="-21" rx="3" ry="1.5" fill="#FFF2CE"/>
+    <ellipse cx="-2" cy="-9" rx="5" ry="2.4" fill="#22A05B" transform="rotate(18 -2 -9)"/>
+    <ellipse cx="16" cy="-6" rx="4.5" ry="2.2" fill="#1B8247" transform="rotate(-22 16 -6)"/>
+  </g>
+
+  <!-- Front-right bun -->
+  <g transform="translate(366,202)">
+    <ellipse cx="0" cy="28" rx="46" ry="13" fill="#9E6222" opacity="0.26"/>
+    <path d="M-42 16 C-44 -17 -23 -32 0 -32 C23 -32 44 -17 42 16 C42 26 25 32 0 32 C-25 32 -42 26 -42 16 Z" fill="url(#bun-top)" stroke="#C9873C" stroke-width="1.8"/>
+    <path d="M-40 14 C-26 25 26 25 40 14 C38 26 22 31 0 31 C-22 31 -38 26 -40 14 Z" fill="url(#bun-crust)"/>
+    <ellipse cx="-15" cy="-13" rx="12" ry="6" fill="#FFFFFF" opacity="0.35" transform="rotate(-22 -15 -13)"/>
+    <ellipse cx="-12" cy="-14" rx="3.2" ry="1.7" fill="#26211D" transform="rotate(14 -12 -14)"/>
+    <ellipse cx="9" cy="-18" rx="3.2" ry="1.7" fill="#26211D" transform="rotate(-25 9 -18)"/>
+    <ellipse cx="15" cy="-9" rx="3" ry="1.6" fill="#FFF2CE"/>
+    <ellipse cx="-4" cy="-17" rx="5" ry="2.4" fill="#22A05B" transform="rotate(-14 -4 -17)"/>
+    <ellipse cx="8" cy="-8" rx="4.8" ry="2.3" fill="#1C8549" transform="rotate(20 8 -8)"/>
+  </g>
+
+  <!-- Chopsticks accent -->
+  <path d="M358 256 L466 230" stroke="#A6652A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M364 266 L470 246" stroke="#8C4E1B" stroke-width="5" stroke-linecap="round"/>
+</svg>

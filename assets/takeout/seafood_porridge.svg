@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-sp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5EA"/>
+      <stop offset="55%" stop-color="#FCE3C8"/>
+      <stop offset="100%" stop-color="#F6CDA7"/>
+    </linearGradient>
+    <radialGradient id="glow-sp" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFF5EA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-sp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8BE92"/>
+      <stop offset="100%" stop-color="#CE9762"/>
+    </linearGradient>
+    <linearGradient id="pot-sp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B3A26"/>
+      <stop offset="50%" stop-color="#4A2517"/>
+      <stop offset="100%" stop-color="#2E150C"/>
+    </linearGradient>
+    <radialGradient id="congee" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="68%" stop-color="#F9EBC8"/>
+      <stop offset="100%" stop-color="#EBD09B"/>
+    </radialGradient>
+    <linearGradient id="shrimp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF8A5B"/>
+      <stop offset="60%" stop-color="#F25C36"/>
+      <stop offset="100%" stop-color="#D13C1B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-sp)"/>
+  <rect width="480" height="300" fill="url(#glow-sp)"/>
+  <circle cx="386" cy="54" r="64" fill="#FFFFFF" opacity="0.24"/>
+
+  <!-- Warm tabletop -->
+  <path d="M0 214 Q240 202 480 214 L480 300 L0 300 Z" fill="url(#table-sp)"/>
+
+  <!-- Bamboo trivet -->
+  <ellipse cx="240" cy="250" rx="142" ry="26" fill="#8A5220" opacity="0.3"/>
+  <ellipse cx="240" cy="242" rx="136" ry="24" fill="#D9A05B" stroke="#B67B35" stroke-width="2.5"/>
+
+  <!-- Clay pot handles -->
+  <path d="M98 156 C76 156 76 184 102 184" fill="none" stroke="#4A2517" stroke-width="14" stroke-linecap="round"/>
+  <path d="M382 156 C404 156 404 184 378 184" fill="none" stroke="#4A2517" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Clay pot body -->
+  <path d="M102 146 C100 220 144 250 240 250 C336 250 380 220 378 146 Z" fill="url(#pot-sp)" stroke="#7E4831" stroke-width="2.5"/>
+  <ellipse cx="240" cy="146" rx="138" ry="52" fill="#8C4E34" stroke="#5A2E1C" stroke-width="3.5"/>
+  <ellipse cx="240" cy="148" rx="124" ry="44" fill="url(#congee)"/>
+
+  <!-- Creamy porridge ripples -->
+  <ellipse cx="224" cy="144" rx="76" ry="24" fill="#FFFFFF" opacity="0.34"/>
+
+  <!-- Plump coral shrimp 1 (left) -->
+  <g transform="translate(186,144) rotate(-18)">
+    <path d="M-26 6 C-28 -18 4 -24 22 -10 C30 -4 26 10 14 10 C4 10 4 -2 -4 -2 C-12 -2 -12 10 -26 6 Z" fill="url(#shrimp)" stroke="#B53314" stroke-width="1.5"/>
+    <path d="M-12 -10 L-8 -2 M0 -14 L2 -4 M12 -10 L10 -1" stroke="#FFE4D6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Plump coral shrimp 2 (right) -->
+  <g transform="translate(292,150) rotate(22)">
+    <path d="M-26 6 C-28 -18 4 -24 22 -10 C30 -4 26 10 14 10 C4 10 4 -2 -4 -2 C-12 -2 -12 10 -26 6 Z" fill="url(#shrimp)" stroke="#B53314" stroke-width="1.5"/>
+    <path d="M-12 -10 L-8 -2 M0 -14 L2 -4 M12 -10 L10 -1" stroke="#FFE4D6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dried scallops / conpoy medallions -->
+  <g transform="translate(242,132)">
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#FFF3D1" stroke="#D9A85B" stroke-width="2"/>
+    <ellipse cx="0" cy="-2" rx="16" ry="8" fill="#FFFDF4"/>
+    <path d="M-10 -2 L10 -2 M-8 3 L8 3" stroke="#E8C07D" stroke-width="1.5" opacity="0.7"/>
+  </g>
+  <g transform="translate(238,166)">
+    <ellipse cx="0" cy="0" rx="20" ry="12" fill="#FFF1C9" stroke="#D49E4B" stroke-width="2"/>
+    <ellipse cx="0" cy="-2" rx="14" ry="7" fill="#FFFDF4"/>
+  </g>
+
+  <!-- Ginger julienne & fresh green scallions -->
+  <g stroke-linecap="round">
+    <line x1="210" y1="154" x2="226" y2="148" stroke="#F6C453" stroke-width="2.5"/>
+    <line x1="256" y1="146" x2="272" y2="152" stroke="#F6C453" stroke-width="2.5"/>
+    <circle cx="220" cy="128" r="5" fill="#22A05B"/>
+    <circle cx="220" cy="128" r="2" fill="#DCFCE7"/>
+    <circle cx="268" cy="134" r="5.5" fill="#1E8E4E"/>
+    <circle cx="268" cy="134" r="2.2" fill="#DCFCE7"/>
+    <circle cx="212" cy="166" r="4.5" fill="#22A05B"/>
+    <circle cx="272" cy="168" r="4.5" fill="#1E8E4E"/>
+  </g>
+
+  <!-- Ceramic spoon resting on right -->
+  <path d="M332 136 L396 90" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round"/>
+  <path d="M332 136 L396 90" stroke="#E2D9CC" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Warm rising steam -->
+  <path d="M196 90 C186 70 206 54 196 34" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+  <path d="M240 82 C228 60 252 44 240 22" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M286 90 C276 70 296 54 286 34" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" opacity="0.7"/>
+</svg>

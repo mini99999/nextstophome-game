@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-bn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4E8"/>
+      <stop offset="55%" stop-color="#FDE1C4"/>
+      <stop offset="100%" stop-color="#F7C79C"/>
+    </linearGradient>
+    <radialGradient id="glow-bn" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFF4E8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-bn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7BA8A"/>
+      <stop offset="100%" stop-color="#CA9159"/>
+    </linearGradient>
+    <linearGradient id="bowl-bn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9B2C2C"/>
+      <stop offset="65%" stop-color="#742A2A"/>
+      <stop offset="100%" stop-color="#4A1717"/>
+    </linearGradient>
+    <radialGradient id="broth-bn" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="65%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </radialGradient>
+    <linearGradient id="beef-bn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B3A1D"/>
+      <stop offset="100%" stop-color="#4A1C0D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-bn)"/>
+  <rect width="480" height="300" fill="url(#glow-bn)"/>
+  <circle cx="96" cy="54" r="66" fill="#FFFFFF" opacity="0.26"/>
+
+  <!-- Tabletop -->
+  <path d="M0 214 Q240 202 480 214 L480 300 L0 300 Z" fill="url(#table-bn)"/>
+
+  <!-- Bowl shadow -->
+  <ellipse cx="240" cy="252" rx="138" ry="26" fill="#7C3F19" opacity="0.3"/>
+
+  <!-- Deep crimson ceramic noodle bowl -->
+  <path d="M98 142 C100 222 148 256 240 256 C332 256 380 222 382 142 Z" fill="url(#bowl-bn)" stroke="#5B1B1B" stroke-width="2.5"/>
+  <path d="M114 194 Q240 218 366 194" fill="none" stroke="#F6AD55" stroke-width="2.5" opacity="0.6"/>
+  <ellipse cx="240" cy="142" rx="142" ry="52" fill="#FFFDF9" stroke="#742A2A" stroke-width="4"/>
+  <ellipse cx="240" cy="144" rx="130" ry="46" fill="url(#broth-bn)"/>
+
+  <!-- Glossy oil rings on broth -->
+  <ellipse cx="180" cy="136" rx="16" ry="7" fill="#FDE68A" opacity="0.28"/>
+  <ellipse cx="308" cy="154" rx="18" ry="8" fill="#FDE68A" opacity="0.24"/>
+
+  <!-- Thick hand-sliced noodles -->
+  <g fill="none" stroke="#FEF3C7" stroke-width="9" stroke-linecap="round">
+    <path d="M138 150 Q188 122 246 156 T336 144"/>
+    <path d="M148 164 Q202 138 258 168 T324 156" stroke="#FDE68A"/>
+    <path d="M158 134 Q212 114 274 142"/>
+  </g>
+
+  <!-- Tender braised beef chunks -->
+  <g transform="translate(186,136) rotate(-12)">
+    <rect x="-26" y="-15" width="52" height="30" rx="10" fill="url(#beef-bn)" stroke="#3B1408" stroke-width="1.8"/>
+    <path d="M-16 -6 L12 -8 M-14 4 L14 2" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g transform="translate(248,148) rotate(8)">
+    <rect x="-28" y="-16" width="56" height="32" rx="11" fill="url(#beef-bn)" stroke="#3B1408" stroke-width="1.8"/>
+    <path d="M-16 -6 L14 -4 M-12 5 L16 6" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" opacity="0.58"/>
+  </g>
+  <g transform="translate(300,134) rotate(18)">
+    <rect x="-24" y="-14" width="48" height="28" rx="10" fill="url(#beef-bn)" stroke="#3B1408" stroke-width="1.8"/>
+    <path d="M-12 -4 L10 -6" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Fresh green bok choy & scallions -->
+  <g transform="translate(292,166)">
+    <ellipse cx="0" cy="0" rx="26" ry="12" fill="#22A05B" transform="rotate(-14)"/>
+    <path d="M-18 4 Q0 -2 18 2" stroke="#D9F99D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <g>
+    <circle cx="218" cy="126" r="5" fill="#22A05B"/><circle cx="218" cy="126" r="2" fill="#DCFCE7"/>
+    <circle cx="268" cy="124" r="4.5" fill="#16A34A"/><circle cx="268" cy="124" r="1.8" fill="#DCFCE7"/>
+    <circle cx="232" cy="168" r="5" fill="#22A05B"/><circle cx="232" cy="168" r="2" fill="#DCFCE7"/>
+  </g>
+
+  <!-- Steam -->
+  <path d="M196 86 C186 68 206 54 196 34" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M242 78 C230 58 252 44 242 22" fill="none" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" opacity="0.82"/>
+  <path d="M288 86 C278 68 296 56 288 38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.68"/>
+
+  <!-- Chopsticks -->
+  <path d="M350 246 L468 212" stroke="#7C3F19" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M358 258 L472 230" stroke="#5C2D10" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

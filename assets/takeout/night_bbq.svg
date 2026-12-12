@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-bbq" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B1D14"/>
+      <stop offset="55%" stop-color="#5C2616"/>
+      <stop offset="100%" stop-color="#8A3418"/>
+    </linearGradient>
+    <radialGradient id="glow-bbq" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3B1D14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tray-bbq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#E7D6C3"/>
+    </linearGradient>
+    <linearGradient id="crayfish" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF5A36"/>
+      <stop offset="60%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#991B1B"/>
+    </linearGradient>
+    <linearGradient id="skewer-meat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C2591E"/>
+      <stop offset="100%" stop-color="#7C2D12"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-bbq)"/>
+  <rect width="480" height="300" fill="url(#glow-bbq)"/>
+  <!-- Warm night street bokeh lights -->
+  <circle cx="76" cy="54" r="24" fill="#FBBF24" opacity="0.22"/>
+  <circle cx="408" cy="60" r="30" fill="#FB923C" opacity="0.2"/>
+  <circle cx="364" cy="40" r="14" fill="#FEF08A" opacity="0.25"/>
+
+  <!-- Foil takeout tray -->
+  <ellipse cx="240" cy="252" rx="166" ry="24" fill="#1C0B06" opacity="0.48"/>
+  <rect x="76" y="102" width="328" height="148" rx="22" fill="url(#tray-bbq)" stroke="#D6BFA6" stroke-width="3.5"/>
+  <rect x="88" y="114" width="304" height="124" rx="14" fill="#2A1610" stroke="#78350F" stroke-width="2"/>
+
+  <!-- Spicy crayfish (left side of box) -->
+  <g transform="translate(164,174) rotate(-18)">
+    <!-- Tail & body -->
+    <ellipse cx="0" cy="0" rx="44" ry="22" fill="url(#crayfish)" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M-16 -18 L-12 18 M2 -20 L6 20 M18 -17 L20 17" stroke="#FCA5A5" stroke-width="2.2" opacity="0.65"/>
+    <!-- Claws -->
+    <path d="M-38 -10 C-58 -28 -68 -12 -52 0" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-38 10 C-58 28 -68 12 -52 0" fill="none" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>
+    <!-- Glossy oil sheen -->
+    <ellipse cx="-8" cy="-8" rx="14" ry="4.5" fill="#FDE68A" opacity="0.45"/>
+  </g>
+  <g transform="translate(184,202) rotate(12) scale(0.84)">
+    <ellipse cx="0" cy="0" rx="42" ry="20" fill="url(#crayfish)" stroke="#7F1D1D" stroke-width="2"/>
+    <path d="M-14 -16 L-10 16 M4 -18 L8 18" stroke="#FCA5A5" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Charcoal BBQ skewers (right side of box) -->
+  <g transform="translate(292,150) rotate(-14)">
+    <line x1="-56" y1="0" x2="72" y2="0" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-42" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <rect x="-14" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <rect x="14" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <!-- Cumin & chili flakes -->
+    <circle cx="-30" cy="-2" r="2" fill="#FDE047"/><circle cx="-2" cy="3" r="2" fill="#EF4444"/>
+    <circle cx="24" cy="-3" r="2" fill="#FDE047"/><circle cx="18" cy="4" r="1.8" fill="#EF4444"/>
+  </g>
+  <g transform="translate(298,192) rotate(-10)">
+    <line x1="-56" y1="0" x2="72" y2="0" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+    <rect x="-42" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <rect x="-14" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <rect x="14" y="-12" width="24" height="24" rx="6" fill="url(#skewer-meat)" stroke="#451A03" stroke-width="1.5"/>
+    <circle cx="-26" cy="2" r="2" fill="#EF4444"/><circle cx="2" cy="-3" r="2" fill="#FDE047"/>
+    <circle cx="28" cy="2" r="2" fill="#FDE047"/>
+  </g>
+
+  <!-- Scallion & sesame garnish -->
+  <circle cx="216" cy="146" r="4.5" fill="#22C55E"/>
+  <circle cx="230" cy="166" r="4" fill="#16A34A"/>
+  <circle cx="222" cy="192" r="4.5" fill="#22C55E"/>
+  <circle cx="260" cy="172" r="3.5" fill="#FDE68A"/>
+
+  <!-- Sizzling aroma wisps -->
+  <path d="M188 86 C178 68 198 54 188 36" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" opacity="0.62"/>
+  <path d="M244 80 C234 60 254 46 244 26" fill="none" stroke="#FDBA74" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M298 86 C288 68 308 56 298 38" fill="none" stroke="#FDE68A" stroke-width="3.8" stroke-linecap="round" opacity="0.6"/>
+</svg>

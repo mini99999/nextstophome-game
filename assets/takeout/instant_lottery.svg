@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-lt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5EB"/>
+      <stop offset="50%" stop-color="#FFE4CC"/>
+      <stop offset="100%" stop-color="#FFD0B0"/>
+    </linearGradient>
+    <linearGradient id="ticket-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB6A4A"/>
+      <stop offset="55%" stop-color="#EA4335"/>
+      <stop offset="100%" stop-color="#C82820"/>
+    </linearGradient>
+    <linearGradient id="gold-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="silver-foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="50%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-lt)"/>
+  <circle cx="102" cy="64" r="76" fill="#FFFFFF" opacity="0.34"/>
+  <circle cx="394" cy="236" r="82" fill="#F97316" opacity="0.12"/>
+
+  <!-- Soft shadow -->
+  <ellipse cx="240" cy="248" rx="158" ry="22" fill="#B45309" opacity="0.22"/>
+
+  <!-- Back lucky ticket (tilted) -->
+  <g transform="translate(240,152) rotate(7)">
+    <rect x="-136" y="-82" width="272" height="164" rx="18" fill="#F59E0B" opacity="0.55"/>
+  </g>
+
+  <!-- Main festive scratch ticket -->
+  <g transform="translate(236,148) rotate(-5)">
+    <rect x="-142" y="-84" width="284" height="168" rx="18" fill="url(#ticket-red)" stroke="#FDE68A" stroke-width="4"/>
+    <rect x="-130" y="-72" width="260" height="144" rx="12" fill="none" stroke="#FEF08A" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.8"/>
+
+    <!-- Top gold banner -->
+    <rect x="-112" y="-60" width="224" height="36" rx="10" fill="url(#gold-foil)"/>
+    <circle cx="-90" cy="-42" r="7" fill="#FFFBEB"/>
+    <circle cx="90" cy="-42" r="7" fill="#FFFBEB"/>
+    <!-- Decorative star emblem in banner -->
+    <polygon points="0,-54 4,-44 15,-44 6,-38 9,-28 0,-34 -9,-28 -6,-38 -15,-44 -4,-44" fill="#B91C1C"/>
+    <circle cx="-46" cy="-42" r="4" fill="#B91C1C" opacity="0.85"/>
+    <circle cx="46" cy="-42" r="4" fill="#B91C1C" opacity="0.85"/>
+
+    <!-- Scratch area panel -->
+    <rect x="-112" y="-12" width="224" height="72" rx="12" fill="#FFF8E7" stroke="#FCD34D" stroke-width="2.5"/>
+
+    <!-- Left scratched zone revealing golden diamond & sparkles -->
+    <rect x="-100" y="0" width="96" height="48" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/>
+    <polygon points="-52,8 -38,24 -52,40 -66,24" fill="#10B981" stroke="#047857" stroke-width="2"/>
+    <polygon points="-52,14 -44,24 -52,34 -60,24" fill="#A7F3D0"/>
+
+    <!-- Right silver scratch-off foil zone (partially scratched) -->
+    <rect x="6" y="0" width="94" height="48" rx="8" fill="url(#silver-foil)" stroke="#94A3B8" stroke-width="1.5"/>
+    <path d="M14 14 L88 10 M16 26 L90 22 M18 38 L86 36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <!-- Scratched reveal peek -->
+    <path d="M22 8 C38 4 54 14 48 28 C44 38 26 42 18 30 Z" fill="#FEF08A"/>
+    <polygon points="34,14 37,21 44,21 38,25 40,32 34,28 28,32 30,25 24,21 31,21" fill="#EA4335"/>
+  </g>
+
+  <!-- Shiny brass scratch coin -->
+  <g transform="translate(364,206)">
+    <circle cx="0" cy="4" r="32" fill="#92400E" opacity="0.32"/>
+    <circle cx="0" cy="0" r="32" fill="url(#gold-foil)" stroke="#FEF08A" stroke-width="3"/>
+    <circle cx="0" cy="0" r="24" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>
+    <polygon points="0,-13 11,0 0,13 -11,0" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/>
+  </g>
+
+  <!-- Sparkle stars -->
+  <g fill="#F59E0B">
+    <polygon points="82,92 86,102 96,106 86,110 82,120 78,110 68,106 78,102"/>
+    <polygon points="404,76 407,84 415,87 407,90 404,98 401,90 393,87 401,84"/>
+    <circle cx="114" cy="224" r="5" fill="#FB6A4A" opacity="0.7"/>
+    <circle cx="390" cy="134" r="4.5" fill="#10B981" opacity="0.7"/>
+  </g>
+</svg>

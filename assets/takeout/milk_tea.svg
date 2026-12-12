@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-lt2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2FCE4"/>
+      <stop offset="55%" stop-color="#E0F7C3"/>
+      <stop offset="100%" stop-color="#C6EE9D"/>
+    </linearGradient>
+    <radialGradient id="glow-lt2" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#F2FCE4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-lt2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5E5C8"/>
+      <stop offset="100%" stop-color="#E2C79B"/>
+    </linearGradient>
+    <linearGradient id="tea-liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="48%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-lt2)"/>
+  <rect width="480" height="300" fill="url(#glow-lt2)"/>
+  <circle cx="94" cy="56" r="68" fill="#FFFFFF" opacity="0.34"/>
+  <circle cx="394" cy="70" r="56" fill="#84CC16" opacity="0.14"/>
+
+  <!-- Tabletop -->
+  <path d="M0 218 Q240 206 480 218 L480 300 L0 300 Z" fill="url(#table-lt2)"/>
+  <ellipse cx="240" cy="254" rx="82" ry="18" fill="#8B6F47" opacity="0.24"/>
+
+  <!-- Straw -->
+  <path d="M276 28 L250 132" stroke="#F97316" stroke-width="11" stroke-linecap="round"/>
+  <path d="M274 28 L248 132" stroke="#FDBA74" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Tall clear iced tea cup -->
+  <path d="M170 88 L190 248 C192 257 214 263 240 263 C266 263 288 257 290 248 L310 88 Z" fill="#FFFFFF" fill-opacity="0.56" stroke="#C4DFB2" stroke-width="2.5"/>
+
+  <!-- Amber iced lemon tea -->
+  <path d="M176 112 L193 245 C195 253 215 258 240 258 C265 258 285 253 287 245 L304 112 Z" fill="url(#tea-liq)"/>
+
+  <!-- Fresh green perfume lemon slices inside -->
+  <g transform="translate(216,174) rotate(-20)">
+    <circle cx="0" cy="0" r="28" fill="#65A30D" stroke="#3F6212" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="23" fill="#FEF08A"/>
+    <path d="M-19 0 L19 0 M0 -19 L0 19 M-13 -13 L13 13 M-13 13 L13 -13" stroke="#ECFCCB" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="3.5" fill="#ECFCCB"/>
+  </g>
+  <g transform="translate(264,206) rotate(18)">
+    <circle cx="0" cy="0" r="26" fill="#4D7C0F" stroke="#365314" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="21" fill="#FDE047"/>
+    <path d="M-17 0 L17 0 M0 -17 L0 17 M-12 -12 L12 12 M-12 12 L12 -12" stroke="#FEF9C3" stroke-width="2"/>
+  </g>
+
+  <!-- Ice cubes -->
+  <g opacity="0.78">
+    <rect x="200" y="122" width="28" height="26" rx="6" fill="#FEFCE8" stroke="#FFFFFF" stroke-width="1.8" transform="rotate(-12 214 135)"/>
+    <rect x="246" y="126" width="30" height="28" rx="6" fill="#FEF9C3" stroke="#FFFFFF" stroke-width="1.8" transform="rotate(15 261 140)"/>
+    <rect x="224" y="152" width="26" height="24" rx="5" fill="#FEFCE8" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(8 237 164)" opacity="0.65"/>
+  </g>
+
+  <!-- Cup rim & mint sprig -->
+  <ellipse cx="240" cy="88" rx="70" ry="18" fill="#FFFFFF" fill-opacity="0.82" stroke="#B7D9A2" stroke-width="2.2"/>
+  <g transform="translate(216,80)">
+    <ellipse cx="-10" cy="-6" rx="16" ry="8" fill="#16A34A" transform="rotate(-24 -10 -6)"/>
+    <ellipse cx="10" cy="-4" rx="14" ry="7" fill="#22C55E" transform="rotate(20 10 -4)"/>
+    <path d="M-20 -10 L-2 -3 M2 -1 L18 -6" stroke="#BBF7D0" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Glass shine & droplets -->
+  <path d="M184 106 L200 242" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.36"/>
+  <circle cx="288" cy="146" r="3" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="294" cy="158" r="2.2" fill="#FFFFFF" opacity="0.68"/>
+
+  <!-- Whole perfume lemon beside cup -->
+  <g transform="translate(132,240) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="28" ry="19" fill="#65A30D" stroke="#3F6212" stroke-width="2"/>
+    <ellipse cx="-8" cy="-5" rx="10" ry="4" fill="#BEF264" opacity="0.6"/>
+  </g>
+  <g transform="translate(348,244) rotate(12)">
+    <circle cx="0" cy="0" r="22" fill="#84CC16" stroke="#4D7C0F" stroke-width="2"/>
+    <circle cx="0" cy="0" r="17" fill="#FEF08A"/>
+    <path d="M-13 0 L13 0 M0 -13 L0 13" stroke="#ECFCCB" stroke-width="2"/>
+  </g>
+</svg>

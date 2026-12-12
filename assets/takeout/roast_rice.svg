@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-rr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2E6"/>
+      <stop offset="55%" stop-color="#FFE0C2"/>
+      <stop offset="100%" stop-color="#FBC79C"/>
+    </linearGradient>
+    <radialGradient id="glow-rr" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFF2E6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-rr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBC293"/>
+      <stop offset="100%" stop-color="#D49B63"/>
+    </linearGradient>
+    <linearGradient id="bowl-rr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D3748"/>
+      <stop offset="100%" stop-color="#171E29"/>
+    </linearGradient>
+    <linearGradient id="charsiu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DC4429"/>
+      <stop offset="55%" stop-color="#B92718"/>
+      <stop offset="100%" stop-color="#7D150D"/>
+    </linearGradient>
+    <linearGradient id="duck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D97A2B"/>
+      <stop offset="55%" stop-color="#A84C14"/>
+      <stop offset="100%" stop-color="#6B2B09"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-rr)"/>
+  <rect width="480" height="300" fill="url(#glow-rr)"/>
+  <circle cx="90" cy="52" r="66" fill="#FFFFFF" opacity="0.24"/>
+
+  <!-- Warm tabletop -->
+  <path d="M0 212 Q240 200 480 212 L480 300 L0 300 Z" fill="url(#table-rr)"/>
+
+  <!-- Bowl shadow -->
+  <ellipse cx="240" cy="252" rx="134" ry="26" fill="#8C4F1F" opacity="0.3"/>
+
+  <!-- Dark ceramic rice bowl -->
+  <path d="M100 144 C102 224 150 256 240 256 C330 256 378 224 380 144 Z" fill="url(#bowl-rr)" stroke="#4A5568" stroke-width="2.5"/>
+  <path d="M114 196 Q240 220 366 196" fill="none" stroke="#F59E0B" stroke-width="2.5" opacity="0.55"/>
+  <ellipse cx="240" cy="144" rx="140" ry="52" fill="#FFFDF9" stroke="#334155" stroke-width="3.5"/>
+
+  <!-- Steaming white rice mound -->
+  <ellipse cx="240" cy="146" rx="126" ry="44" fill="#FFFDF7"/>
+  <path d="M126 150 Q240 94 354 150 Q240 184 126 150 Z" fill="#FFF9EE"/>
+
+  <!-- Fresh emerald bok choy (top-right) -->
+  <g transform="translate(310,122)">
+    <ellipse cx="14" cy="6" rx="34" ry="16" fill="#22A05B" transform="rotate(14 14 6)"/>
+    <ellipse cx="-6" cy="-4" rx="28" ry="14" fill="#2DC66D" transform="rotate(-12 -6 -4)"/>
+    <path d="M-24 10 C-8 4 8 2 28 8" stroke="#D9F99D" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Half jammy soy egg (bottom-left) -->
+  <g transform="translate(174,158)">
+    <ellipse cx="0" cy="0" rx="28" ry="18" fill="#FDE7C3" stroke="#B77935" stroke-width="2.5" transform="rotate(-16)"/>
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#FFFFFF" transform="rotate(-16)"/>
+    <ellipse cx="2" cy="1" rx="11" ry="8" fill="#F59E0B" transform="rotate(-16)"/>
+    <ellipse cx="-1" cy="-1" rx="4" ry="2.2" fill="#FEF3C7" opacity="0.8"/>
+  </g>
+
+  <!-- Glazed Char Siu slices (left-center) -->
+  <g transform="translate(194,126)">
+    <rect x="-42" y="-12" width="56" height="22" rx="9" fill="url(#charsiu)" stroke="#6E120A" stroke-width="1.5" transform="rotate(-22)"/>
+    <rect x="-24" y="0" width="58" height="22" rx="9" fill="url(#charsiu)" stroke="#6E120A" stroke-width="1.5" transform="rotate(-18)"/>
+    <rect x="-6" y="12" width="58" height="22" rx="9" fill="url(#charsiu)" stroke="#6E120A" stroke-width="1.5" transform="rotate(-14)"/>
+    <!-- Honey glaze highlights -->
+    <path d="M-28 -4 L-6 -10" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M-8 8 L16 2" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+    <path d="M10 20 L34 14" stroke="#FDBA74" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- Crispy Roast Duck slices (right-center) -->
+  <g transform="translate(274,146)">
+    <rect x="-26" y="-14" width="60" height="22" rx="9" fill="url(#duck)" stroke="#5B2407" stroke-width="1.5" transform="rotate(16)"/>
+    <rect x="-14" y="0" width="62" height="22" rx="9" fill="url(#duck)" stroke="#5B2407" stroke-width="1.5" transform="rotate(14)"/>
+    <rect x="-2" y="14" width="60" height="22" rx="9" fill="url(#duck)" stroke="#5B2407" stroke-width="1.5" transform="rotate(10)"/>
+    <!-- Golden skin sheen -->
+    <path d="M-12 -10 L18 -4" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M0 4 L30 10" stroke="#FDE68A" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Steam wisps -->
+  <path d="M196 86 C186 68 206 54 196 36" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M242 78 C232 58 252 44 242 24" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M286 86 C276 68 294 56 286 38" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Chopsticks -->
+  <path d="M352 248 L468 214" stroke="#7C3F19" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M360 260 L472 232" stroke="#5C2D10" stroke-width="5.5" stroke-linecap="round"/>
+</svg>

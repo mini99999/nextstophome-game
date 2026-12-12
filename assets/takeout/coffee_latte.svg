@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <defs>
+    <linearGradient id="bg-cf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F6FF"/>
+      <stop offset="55%" stop-color="#D4EEFC"/>
+      <stop offset="100%" stop-color="#BCE0F5"/>
+    </linearGradient>
+    <radialGradient id="glow-cf" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#E6F6FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table-cf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7EFE4"/>
+      <stop offset="100%" stop-color="#E7D8C4"/>
+    </linearGradient>
+    <linearGradient id="coffee-liq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8C4B24"/>
+      <stop offset="48%" stop-color="#5B2B14"/>
+      <stop offset="100%" stop-color="#2E1409"/>
+    </linearGradient>
+    <linearGradient id="foam-cf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF5FA"/>
+    </linearGradient>
+    <linearGradient id="sleeve-cf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E8E7E"/>
+      <stop offset="50%" stop-color="#2BB5A0"/>
+      <stop offset="100%" stop-color="#17786B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#bg-cf)"/>
+  <rect width="480" height="300" fill="url(#glow-cf)"/>
+  <circle cx="96" cy="64" r="64" fill="#FFFFFF" opacity="0.32"/>
+  <circle cx="394" cy="76" r="52" fill="#38BDF8" opacity="0.14"/>
+
+  <!-- Tabletop -->
+  <path d="M0 218 Q240 206 480 218 L480 300 L0 300 Z" fill="url(#table-cf)"/>
+  <ellipse cx="240" cy="252" rx="76" ry="18" fill="#8D7A66" opacity="0.24"/>
+
+  <!-- Straw -->
+  <path d="M276 34 L252 138" stroke="#18A999" stroke-width="11" stroke-linecap="round"/>
+  <path d="M274 34 L250 138" stroke="#5CE1D2" stroke-width="3.5" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Clear iced coffee cup -->
+  <path d="M174 96 L192 246 C194 256 215 262 240 262 C265 262 286 256 288 246 L306 96 Z" fill="#FFFFFF" fill-opacity="0.58" stroke="#B9D7E8" stroke-width="2.5"/>
+
+  <!-- Coffee liquid -->
+  <path d="M180 124 L195 243 C197 251 216 256 240 256 C264 256 283 251 285 243 L300 124 Z" fill="url(#coffee-liq)"/>
+
+  <!-- Creamy swirl inside coffee -->
+  <path d="M186 142 C206 164 228 144 246 168 C264 190 278 164 294 176 L290 206 C272 194 254 214 236 190 C216 168 202 184 189 170 Z" fill="#F2E2CE" opacity="0.34"/>
+
+  <!-- Translucent ice cubes -->
+  <g opacity="0.78">
+    <rect x="200" y="138" width="28" height="26" rx="5" fill="#E6F7FF" stroke="#FFFFFF" stroke-width="1.8" transform="rotate(-14 214 151)"/>
+    <rect x="242" y="132" width="30" height="28" rx="6" fill="#D8F3FF" stroke="#FFFFFF" stroke-width="1.8" transform="rotate(16 257 146)"/>
+    <rect x="220" y="166" width="26" height="24" rx="5" fill="#CBEBFF" stroke="#FFFFFF" stroke-width="1.5" transform="rotate(8 233 178)" opacity="0.65"/>
+  </g>
+
+  <!-- Fluffy sea-salt cream cap -->
+  <path d="M175 100 C175 112 204 120 240 120 C276 120 305 112 305 100 L300 128 C296 138 272 144 240 144 C208 144 184 138 180 128 Z" fill="url(#foam-cf)"/>
+  <ellipse cx="240" cy="96" rx="66" ry="18" fill="#FFFFFF" stroke="#CFE3F0" stroke-width="2"/>
+  <path d="M196 92 C206 76 226 70 244 74 C260 70 278 78 286 92 C272 102 210 102 196 92 Z" fill="#FFFFFF"/>
+  <!-- Sea salt crystals on top -->
+  <circle cx="222" cy="88" r="2.2" fill="#93C5FD"/>
+  <circle cx="238" cy="84" r="2.5" fill="#60A5FA"/>
+  <circle cx="254" cy="89" r="2" fill="#93C5FD"/>
+  <circle cx="246" cy="94" r="1.8" fill="#CBD5E1"/>
+
+  <!-- Cup sleeve -->
+  <path d="M185 186 Q240 198 295 186 L290 226 Q240 237 190 226 Z" fill="url(#sleeve-cf)" opacity="0.95"/>
+  <circle cx="240" cy="208" r="13" fill="#FFFDF9" opacity="0.92"/>
+  <path d="M235 208 C235 203 245 203 245 208 C245 213 235 213 235 208 Z" fill="#1E8E7E"/>
+
+  <!-- Glass highlight & condensation droplets -->
+  <path d="M186 112 L200 242" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.34"/>
+  <circle cx="282" cy="158" r="3.2" fill="#FFFFFF" opacity="0.72"/>
+  <circle cx="288" cy="170" r="2.2" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="198" cy="162" r="2.6" fill="#FFFFFF" opacity="0.68"/>
+
+  <!-- Decorative mint leaves & roasted coffee beans -->
+  <g transform="translate(136,242)">
+    <ellipse cx="0" cy="0" rx="14" ry="8" fill="#5C2D16" transform="rotate(-24)"/>
+    <path d="M-9 3 Q0 -2 9 -3" stroke="#2D1206" stroke-width="2" fill="none"/>
+  </g>
+  <g transform="translate(344,244)">
+    <ellipse cx="0" cy="0" rx="13" ry="7.5" fill="#4B2210" transform="rotate(20)"/>
+    <path d="M-8 -2 Q0 2 8 2" stroke="#230E05" stroke-width="2" fill="none"/>
+  </g>
+</svg>

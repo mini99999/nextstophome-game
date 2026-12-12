@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>网约车：下一站，安家</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css?v=20261212r23" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 清爽晴空载入界面（真实百分比进度条） -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-brand">网约车：下一站，安家</div>
+      <div class="loading-bar"><div class="loading-bar-inner" id="loading-bar-inner" style="width: 6%"></div></div>
+      <div class="loading-text" id="loading-text">正在载入 3D 海岸城区与人物模型 (6%)...</div>
+    </div>
+  </div>
+
+  <!-- 3D 渲染画布 -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 沉浸式实时 3D 背景开始页（支持继续游戏 / 新游戏 / 自由巡游 / 展厅） -->
+  <section class="title-screen" id="title-screen">
+    <div class="title-vignette" aria-hidden="true"></div>
+
+    <header class="title-top-row">
+      <div class="title-brand-mark">
+        <svg class="title-logo-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11.5" stroke="currentColor" stroke-width="1.4" opacity="0.42"/>
+          <path d="M14 4.5V9M14 19V23.5M4.5 14H9M19 14H23.5" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <circle cx="14" cy="14" r="3.2" fill="#f59e0b"/>
+        </svg>
+        <div class="title-brand-copy">
+          <span class="title-brand-en">NEXT STOP : HOME</span>
+          <span class="title-brand-cn">晴空市 · 开放世界驾驶</span>
+        </div>
+      </div>
+
+      <div class="title-top-tools">
+        <button class="title-util-btn" id="btn-title-sound" title="开关声音">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5H7L11.5 4V16L7 12.5H3.5V7.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14.5 7C15.5 8 15.5 12 14.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span id="title-sound-state">ON</span>
+        </button>
+        <span class="title-util-sep" aria-hidden="true"></span>
+        <button class="title-util-btn" id="btn-title-quality" title="画质切换">
+          <span class="title-util-k">画质</span>
+          <strong id="title-quality-state">HD</strong>
+        </button>
+        <span class="title-util-sep" aria-hidden="true"></span>
+        <button class="title-util-btn" id="btn-title-help" title="按键说明">
+          <span class="title-util-k">按键</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="title-main-block">
+      <div class="title-eyebrow">
+        <span class="title-eyebrow-line"></span>
+        <span>QINGKONG BAY · CHAPTER 01</span>
+      </div>
+      <h1 class="title-big-name">下一站，安家</h1>
+      <p class="title-subtitle">在海风与霓虹之间，从第一单起步，攒下属于你的灯火。</p>
+
+      <nav class="title-menu-rail" aria-label="主菜单">
+        <button class="title-primary-cta" id="btn-title-primary">
+          <span class="title-cta-idx">01</span>
+          <div class="title-cta-copy">
+            <strong id="title-primary-label">开始接单人生</strong>
+            <span id="title-primary-sub">从零起步，三十天在晴空海滨城扎根安家</span>
+          </div>
+          <svg class="title-cta-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+          </svg>
+        </button>
+
+        <button class="title-rail-item" id="btn-title-freeroam">
+          <span class="rail-idx">02</span>
+          <span class="rail-label">自由巡游</span>
+          <span class="rail-en">FREE ROAM</span>
+        </button>
+
+        <button class="title-rail-item" id="btn-title-showroom">
+          <span class="rail-idx">03</span>
+          <span class="rail-label">3D 车房展厅</span>
+          <span class="rail-en">SHOWROOM</span>
+        </button>
+
+        <button class="title-rail-item" id="btn-title-new">
+          <span class="rail-idx">04</span>
+          <span class="rail-label">开启全新档案</span>
+          <span class="rail-en">NEW CAREER</span>
+        </button>
+      </nav>
+    </div>
+
+    <footer class="title-footer-row">
+      <div class="title-footer-left">
+        <span class="title-save-note" id="title-save-note">本地实时存档 · 晴空市海滨开放世界</span>
+        <span class="title-version">VER 2.6 · QINGKONG CITY · <button type="button" class="title-privacy-link" id="btn-title-privacy">隐私政策</button></span>
+      </div>
+
+      <div class="title-dossier" id="title-dossier">
+        <div class="dossier-cell">
+          <span class="dossier-k">DAY</span>
+          <strong class="dossier-v" id="td-day">01</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-k">存款</span>
+          <strong class="dossier-v" id="td-money">◈300</strong>
+        </div>
+        <div class="dossier-cell">
+          <span class="dossier-k">驾照</span>
+          <strong class="dossier-v" id="td-license">12/12</strong>
+        </div>
+        <div class="dossier-cell dossier-car">
+          <span class="dossier-k">当前座驾</span>
+          <strong class="dossier-v" id="td-car">海鸥纯电代步车</strong>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- 电影感极轻边缘暗角（提升白天边缘 HUD 对比度，零交互阻挡） -->
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <!-- 顶部左右分栏：左侧核心状态与探索，右侧精简深墨玻璃车控组 -->
+  <header class="top-left-bar">
+    <div class="top-bar-left">
+      <button class="day-money-badge" id="btn-quick-assets" title="打开 3D 车房展厅">
+        <span>Day <strong id="hud-day">01</strong></span>
+        <span class="badge-dot">·</span>
+        <span class="money-readout">◈<strong id="hud-money">260</strong><span class="money-float-host" id="money-float-host"></span></span>
+        <span class="badge-dot">·</span>
+        <span class="badge-time" id="hud-time">08:30 · 晴</span>
+      </button>
+      <button class="mini-pill map-pill" id="btn-open-world-map" title="查看全城大地图并导航至各风景点 (Tab)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg><span class="pill-txt">全城地图</span></button>
+      <button class="mini-pill showroom-pill" id="btn-open-showroom"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg><span class="pill-txt">3D 展厅</span></button>
+    </div>
+    <div class="top-bar-right">
+      <div class="top-ctrl-group">
+        <button class="ctrl-pill radial-trigger" id="btn-radial-wheel" title="打开磨砂环形车控轮盘 (B)"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg><span class="pill-txt">车控</span></button>
+        <div class="volume-menu-wrap">
+          <button class="ctrl-pill" id="btn-volume-menu" title="调节游戏与电台音量"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span class="pill-txt">90%</span></button>
+          <div class="volume-popover hidden" id="volume-popover">
+            <div class="vol-pop-head">
+              <span>音量调节</span>
+              <button class="vol-mute-btn" id="btn-vol-mute">静音</button>
+            </div>
+            <label class="vol-row">
+              <div class="vol-row-top"><span>总音量</span><strong id="vol-master-val">90%</strong></div>
+              <input type="range" id="vol-master" min="0" max="100" value="90" />
+            </label>
+            <label class="vol-row">
+              <div class="vol-row-top"><span>音效与车声</span><strong id="vol-sfx-val">100%</strong></div>
+              <input type="range" id="vol-sfx" min="0" max="100" value="100" />
+            </label>
+            <label class="vol-row">
+              <div class="vol-row-top"><span>车载电台</span><strong id="vol-radio-val">80%</strong></div>
+              <input type="range" id="vol-radio" min="0" max="100" value="80" />
+            </label>
+          </div>
+        </div>
+      </div>
+      <button class="mini-pill mobile-phone-btn" id="btn-mobile-phone" title="打开车载手机"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg><span class="pill-txt">手机</span><span class="mphone-badge hidden" id="mphone-badge">3</span></button>
+      <button class="mini-pill accent" id="btn-rest">收车</button>
+      <div class="more-menu-wrap">
+        <button class="mini-pill" id="btn-more-menu" title="展开更多车辆与系统设置"><svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="pill-txt">设置</span></button>
+        <div class="top-more-drawer hidden" id="top-more-drawer">
+          <button class="drawer-pill-btn" id="btn-photo-mode" title="进入纯净拍摄模式，自由运镜并导出 1920×1080 实机大图 (P)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="pill-txt">拍摄模式</span></button>
+          <button class="drawer-pill-btn" id="btn-camera" title="切换车内/追尾视角 (V)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="pill-txt">车内</span></button>
+          <button class="drawer-pill-btn" id="btn-radio" title="切换车载电台频道 (M)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="pill-txt">Lo-Fi</span></button>
+          <button class="drawer-pill-btn" id="btn-ac" title="切换座舱空调温度 (T)"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg><span class="pill-txt">23.5°C</span></button>
+          <button class="drawer-pill-btn" id="btn-daily-news">今日早报</button>
+          <button class="drawer-pill-btn" id="btn-scenic-book" title="查看晴空市 15 处风景打卡图鉴与奖金进度">风物图鉴</button>
+          <button class="drawer-pill-btn" id="btn-license-repair" title="打开晴空交管学法减分中心恢复驾照积分">学法减分</button>
+          <button class="drawer-pill-btn" id="btn-lights" title="循环切换车灯：自动 / 常亮 / 关闭 (L)">车灯:自动</button>
+          <button class="drawer-pill-btn" id="btn-time-cycle" title="切换城市时段：自动 / 晴昼 / 暮色 / 深夜极光">时段:自动</button>
+          <button class="drawer-pill-btn" id="btn-snow-toggle" title="循环切换城市天气：自动 / 晴天 / 雨天 / 雪景">天气:自动</button>
+          <button class="drawer-pill-btn" id="btn-recover" title="车辆回正 (R)">车辆回正</button>
+          <button class="drawer-pill-btn" id="btn-controls-help" title="查看键盘与触屏驾驶指南">按键说明</button>
+          <button class="drawer-pill-btn" id="btn-stable-cam" title="锁定地平线与视野，大幅减轻3D晕车感">稳镜:开</button>
+          <button class="drawer-pill-btn" id="btn-steer-mode" title="切换触屏转向方式：左右按键 / 虚拟方向盘">转向:左右键</button>
+          <button class="drawer-pill-btn" id="btn-quality" title="切换高清或流畅帧率模式">画质:高清</button>
+          <button class="drawer-pill-btn" id="btn-sound" title="开关总音量">声音:开</button>
+          <button class="drawer-pill-btn" id="btn-fullscreen" title="全屏横屏游玩">全屏横屏</button>
+          <button class="drawer-pill-btn drawer-span-2" id="btn-back-title" title="返回开始主菜单">返回开始主菜单</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 前方红灯实时预警 + 首单三步轻量引导 -->
+  <div class="redlight-warn hidden" id="redlight-warn">前方 30m 红灯 · 请减速</div>
+  <div class="first-ride-guide hidden" id="first-ride-guide">① 点击右下角手机「抢单」开始第一单</div>
+
+  <!-- 安卓/手机端方案A：右上角极简悬浮 GPS 小地图 + 精简当前行程条 + 顶部灵动大字抢单浮条 -->
+  <div class="mobile-gps-hud" id="mobile-gps-hud">
+    <div class="mobile-gps-map-box" id="mobile-gps-map-box" title="点击打开全城大地图">
+      <canvas id="mobile-minimap-canvas" width="560" height="320"></canvas>
+      <span class="mgps-zone" id="mgps-zone">阳光大道</span>
+      <button type="button" class="mgps-surge" id="mgps-surge">热点 ×1.4</button>
+      <span class="mgps-turn hidden" id="mgps-turn">直行前往</span>
+    </div>
+    <button type="button" class="mobile-trip-strip hidden" id="mobile-trip-strip">
+      <div class="mtrip-top">
+        <span class="mtrip-phase" id="mtrip-phase">前往上车点</span>
+        <span class="mtrip-dist" id="mtrip-dist">剩余 --m</span>
+      </div>
+      <div class="mtrip-dest" id="mtrip-dest">阳光咖啡馆</div>
+    </button>
+  </div>
+
+  <div class="mobile-offer-toast hidden" id="mobile-offer-toast">
+    <div class="moffer-info">
+      <div class="moffer-head">
+        <span class="moffer-tag" id="moffer-tag">顺路快车</span>
+        <strong class="moffer-fare" id="moffer-fare">◈26</strong>
+        <span class="moffer-idx" id="moffer-idx">1/3</span>
+      </div>
+      <div class="moffer-route" id="moffer-route">阳光咖啡馆 → 海风广场</div>
+      <div class="moffer-meta" id="moffer-meta">距你 180m · 全程 520m</div>
+    </div>
+    <div class="moffer-actions">
+      <button type="button" class="moffer-accept-btn" id="btn-moffer-accept">接单</button>
+      <div class="moffer-sub-actions">
+        <button type="button" class="moffer-next-btn" id="btn-moffer-next">换单</button>
+        <button type="button" class="moffer-close-btn" id="btn-moffer-close" aria-label="暂时收起">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手机竖屏旋转引导条（仅窄竖屏显示，可关闭） -->
+  <div class="portrait-banner" id="portrait-banner">
+    <span>横屏全屏视野更佳</span>
+    <button class="portrait-go-btn" id="btn-landscape-lock">一键全屏横屏</button>
+  </div>
+
+  <!-- 普通乘客上车/下车轻量不打断短句条（不暂停车辆） -->
+  <div class="passenger-bubble hidden" id="passenger-bubble">
+    <span class="bubble-speaker" id="bubble-name">乘客</span>
+    <span class="bubble-line" id="bubble-text"></span>
+  </div>
+
+  <!-- 靠边停商铺 / 归家房产门牌互动悬浮卡 -->
+  <div class="curb-action-card hidden" id="curb-action-card">
+    <div class="curb-card-badge" id="curb-card-badge">咖</div>
+    <div class="curb-card-body">
+      <div class="curb-card-title" id="curb-card-title">街角咖啡馆</div>
+      <div class="curb-card-sub" id="curb-card-sub">靠边已停稳 · 喝杯咖啡回体力</div>
+    </div>
+    <button class="curb-card-btn" id="btn-curb-action">立即互动<span class="kbd-hint"> [G]</span></button>
+  </div>
+
+  <!-- 左下角风挡投影：方案 A 同款纯白斜体无框车速 AR-HUD -->
+  <div class="ar-speed-hud" id="ar-speed-hud">
+    <div class="ar-blinker-row">
+      <button class="blinker-btn" id="btn-blink-left" title="左转向灯 (Z)">◀ 左灯</button>
+      <button class="blinker-btn" id="btn-blink-right" title="右转向灯 (C)">右灯 ▶</button>
+    </div>
+    <div class="ar-speed-main">
+      <span class="ar-speed-num" id="hud-speed">0</span>
+      <span class="ar-speed-unit">km/h</span>
+      <span class="ar-gear-badge" id="hud-gear">P</span>
+    </div>
+    <div class="ar-battery-row">
+      <svg class="bolt-icon" width="12" height="14" viewBox="0 0 12 14" fill="none">
+        <path d="M7 1L1 8H6L5 13L11 6H6L7 1Z" fill="#6EE7B7"/>
+      </svg>
+      <div class="ar-battery-track">
+        <div class="ar-battery-ghost" id="hud-fuel-ghost" style="width: 100%"></div>
+        <div class="ar-battery-fill" id="hud-fuel" style="width: 100%"></div>
+      </div>
+      <span class="ar-range-text">约 <strong id="hud-range">420</strong> km</span>
+      <button class="rescue-charge-btn hidden" id="btn-rescue-charge" title="呼叫移动补电车救援">应急快充 +60%</button>
+    </div>
+    <div class="ar-status-chips">
+      <span class="ar-stat-chip has-mini-bar" id="chip-energy"><span class="stat-chip-top">体力 <strong id="hud-energy">100%</strong></span><span class="stat-mini-track"><span class="stat-mini-ghost" id="hud-energy-ghost" style="width: 100%"></span><span class="stat-mini-fill is-energy" id="hud-energy-fill" style="width: 100%"></span></span></span>
+      <span class="ar-stat-chip has-mini-bar" id="chip-health"><span class="stat-chip-top">健康 <strong id="hud-health">100%</strong></span><span class="stat-mini-track"><span class="stat-mini-ghost" id="hud-health-ghost" style="width: 100%"></span><span class="stat-mini-fill is-health" id="hud-health-fill" style="width: 100%"></span></span></span>
+      <button type="button" class="ar-stat-chip ar-stat-btn has-mini-bar" id="chip-damage" title="点击打开「晴空汽修」导航修车或呼叫道路救援"><span class="stat-chip-top">车损 <strong id="hud-damage">0%</strong></span><span class="stat-mini-track"><span class="stat-mini-ghost is-damage" id="hud-damage-ghost" style="width: 0%"></span><span class="stat-mini-fill is-damage" id="hud-damage-fill" style="width: 0%"></span></span></button>
+      <button type="button" class="ar-stat-chip ar-stat-btn" id="chip-license" title="点击打开「学法减分」恢复驾照积分">驾照 <strong id="hud-license">12/12</strong></button>
+    </div>
+  </div>
+
+  <!-- 车内中控物理快捷条（停车等单 / 定速巡航 / 双闪 / 车灯 / 下车行走） -->
+  <div class="car-console-bar" id="car-console-bar">
+    <button class="console-key-btn primary-wait" id="btn-park-wait" title="原地驻车节能听单 (P)">停车等单</button>
+    <button class="console-key-btn" id="btn-cruise" title="定速巡航 (K)">巡航</button>
+    <button class="console-key-btn" id="btn-hazard" title="开启/关闭双闪警示灯">双闪</button>
+    <button class="console-key-btn" id="btn-console-lights" title="切换车灯 (L)">车灯</button>
+    <button class="console-key-btn exit-car-btn" id="btn-exit-car" title="停稳后下车在街边行走、进店休息或插枪充电 (F)">下车<span class="kbd-hint"> [F]</span></button>
+  </div>
+
+  <!-- 右侧车载支架全面屏手机（桌面端常驻；触屏端点击顶部「手机」以大屏居中抽屉弹出） -->
+  <div class="mobile-phone-backdrop hidden" id="mobile-phone-backdrop"></div>
+  <aside class="mounted-phone" id="phone-widget">
+    <div class="mount-clamp left"></div>
+    <div class="mount-clamp right"></div>
+    <div class="phone-bezel" id="phone-drag-surface">
+      <div class="phone-island" title="按住可拖动手机位置">
+        <span class="island-grip"></span>
+      </div>
+      <div class="phone-screen" id="phone-screen-wrap">
+        <!-- 手机状态栏（拖拽热区 + 折叠按钮） -->
+        <div class="ios-statusbar" id="phone-statusbar" title="按住拖动手机位置">
+          <span class="ios-time" id="ios-clock">08:30</span>
+          <div class="ios-right-group">
+            <span class="ios-rating">★ <span id="hud-rating">4.9</span> · <span id="hud-orders">0</span>单</span>
+            <button class="phone-fold-btn" id="btn-fold-phone" title="收起/展开手机">−</button>
+          </div>
+        </div>
+
+        <!-- Tab 1：接单导航主视图 -->
+        <div class="phone-tab-view" id="ptab-dispatch">
+          <!-- 安家目标常驻进度条 -->
+          <div class="home-goal-bar" id="home-goal-bar">
+            <div class="home-goal-top">
+              <span id="home-goal-name">下一站：阳光原木青年 Loft</span>
+              <strong id="home-goal-pct">9%</strong>
+            </div>
+            <div class="home-goal-track"><div class="home-goal-fill" id="home-goal-fill" style="width:9%"></div></div>
+          </div>
+          <!-- 高清视网膜级矢量导航地图 + 实时热力爆单角标 + 比例尺胶囊 + 路口文字转向简报 -->
+          <div class="light-map-wrap">
+            <canvas id="minimap-canvas" width="448" height="296"></canvas>
+            <span class="map-scale-tag" id="minimap-scale-tag">近景</span>
+            <span class="map-zone-tag" id="minimap-zone">阳光大道</span>
+            <button type="button" class="map-surge-tag" id="minimap-surge-tag" title="点击一键导航前往爆单热点抢单">热点 · 商业街 ×1.4</button>
+            <span class="map-turn-pill hidden" id="minimap-turn-hint">直行前往</span>
+          </div>
+
+          <!-- 一键快捷导航栏（回家 / 最近超充 / 最近补给或修车） -->
+          <div class="phone-quick-nav" id="phone-quick-nav">
+            <button class="pqn-btn" id="btn-qnav-home" title="导航返回当前居所"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>回家</span></button>
+            <button class="pqn-btn" id="btn-qnav-charge" title="导航前往最近超充站"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>超充</span></button>
+            <button class="pqn-btn" id="btn-qnav-supply" title="车损高优先修车，否则导航最近补给店"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg><span>补给</span></button>
+          </div>
+
+          <!-- 自由导航实时目的地条 -->
+          <div class="free-nav-banner hidden" id="free-nav-banner">
+            <div class="free-nav-main">
+              <span class="free-nav-dot"></span>
+              <span class="free-nav-name" id="free-nav-name">目的地</span>
+            </div>
+            <div class="free-nav-right">
+              <span class="free-nav-dist" id="free-nav-dist">--m</span>
+              <button type="button" class="free-nav-cancel" id="btn-cancel-free-nav" title="取消当前自由导航">×</button>
+            </div>
+          </div>
+
+          <!-- 底部纯白圆角抽屉卡 -->
+          <div class="white-sheet">
+            <!-- 状态 A：听单巡游中 -->
+            <div class="sheet-state" id="phone-idle">
+              <div class="listening-indicator">
+                <span class="pulse-dot"></span>
+                <span id="phone-status">正在听单中</span>
+              </div>
+              <p class="sheet-sub" id="idle-car-label">舒适纯电紧凑车</p>
+              <button class="coral-btn soft" id="btn-find-order">刷新抢单大厅</button>
+            </div>
+
+            <!-- 状态 B：三选一抢单大厅（含顺路快车 / 热力专车 / 顺风拼单） -->
+            <div class="sheet-state hidden" id="phone-offer">
+              <div class="pool-head-row">
+                <span class="pool-head-title">实时派单大厅 (选1单)</span>
+                <button class="pool-refresh-btn" id="btn-reject-order" title="换一批订单 (Q)">换一批</button>
+              </div>
+              <div class="offer-filter-bar" id="offer-filter-bar">
+                <button class="offer-filter-pill active" data-filter="all">全部</button>
+                <button class="offer-filter-pill" data-filter="express">快车</button>
+                <button class="offer-filter-pill" data-filter="premium">专车</button>
+                <button class="offer-filter-pill" data-filter="carpool">拼车</button>
+              </div>
+              <div class="offer-pool-list" id="offer-pool-list"></div>
+            </div>
+
+            <!-- 状态 C：行程进行中（支持顺风拼车中途接人节点） -->
+            <div class="sheet-state hidden" id="phone-active">
+              <div class="active-head-row">
+                <span class="active-phase" id="active-step-label">前往上车点</span>
+                <div class="active-badges">
+                  <span class="sprint-pill hidden" id="nav-timer">35s</span>
+                  <span class="comfort-pill" id="active-dist-pill">剩余 --m</span>
+                </div>
+              </div>
+              <div class="clean-route-list compact" id="active-single-route">
+                <div class="clean-route-item">
+                  <span class="r-dot green"></span>
+                  <span class="r-text" id="active-start">阳光咖啡馆</span>
+                </div>
+                <div class="r-connector"></div>
+                <div class="clean-route-item hidden" id="active-waypoint-row">
+                  <span class="r-dot amber"></span>
+                  <span class="r-text" id="active-waypoint">顺路拼客点</span>
+                </div>
+                <div class="r-connector hidden" id="active-waypoint-conn"></div>
+                <div class="clean-route-item">
+                  <span class="r-dot coral"></span>
+                  <span class="r-text" id="active-end">海风广场</span>
+                </div>
+              </div>
+              <div class="carpool-stop-list hidden" id="active-carpool-list"></div>
+              <div class="cabin-pref-pill hidden" id="active-cabin-pref">乘客微需求</div>
+              <p class="active-guide" id="active-tip">平稳度 <strong id="hud-comfort-num">100%</strong> · 按手机导航前往</p>
+              <button class="cancel-link-btn" id="btn-cancel-order">取消当前行程</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2：买房与换车（收纳在手机清爽白卡列表里 + 一键进 3D 展厅） -->
+        <div class="phone-tab-view hidden" id="ptab-assets">
+          <div class="phone-scroll-body">
+            <div class="goal-banner">
+              <div class="goal-banner-top">
+                <span>三十日安家目标：江景房</span>
+                <strong id="dream-progress-pct">1%</strong>
+              </div>
+              <div class="goal-track">
+                <div class="goal-fill" id="dream-bar-fill" style="width: 1%"></div>
+              </div>
+            </div>
+
+            <div class="assets-fleet-banner" id="assets-fleet-banner">车队日分红 ◈0 · 车贷 ◈0</div>
+            <button class="open-3d-btn" id="btn-phone-showroom">进入 360° 车房展厅预览</button>
+
+            <div class="sub-seg">
+              <button class="seg-btn active" data-sub="cars">酷炫座驾 (11)</button>
+              <button class="seg-btn" data-sub="houses">梦想房产 (6)</button>
+            </div>
+
+            <div id="cars-list" class="phone-list"></div>
+            <div id="houses-list" class="phone-list hidden"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2.5：晴空外卖与随手刮刮乐 -->
+        <div class="phone-tab-view hidden" id="ptab-takeout">
+          <div class="phone-scroll-body">
+            <div class="notes-header-line">
+              <span>晴空闪送 · 车窗直达</span>
+              <strong id="takeout-status-pill">体100 · 健100</strong>
+            </div>
+            <div id="takeout-list" class="phone-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3：熟客手记（带手绘头像缩略图） -->
+        <div class="phone-tab-view hidden" id="ptab-notes">
+          <div class="phone-scroll-body">
+            <div class="notes-header-line">
+              <span>偶遇熟客记录</span>
+              <strong id="hud-story-count">0/10 回</strong>
+            </div>
+            <div id="story-grid" class="phone-list"></div>
+            <button class="reset-mini-btn" id="btn-reset-save">清空存档重新开局</button>
+          </div>
+        </div>
+
+        <!-- 手机底部四栏极简切换 Dock -->
+        <nav class="phone-dock">
+          <button class="dock-btn active" data-ptab="dispatch">接单</button>
+          <button class="dock-btn" data-ptab="takeout">外卖</button>
+          <button class="dock-btn" data-ptab="assets">置业/车</button>
+          <button class="dock-btn" data-ptab="notes">手记</button>
+        </nav>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TapTap 手机端原生级双拇指触控系统（左手支持左右按键/虚拟方向盘一键切换 + 右手D/R/视角/滑踩踏板） -->
+  <div class="touch-controls" id="touch-controls">
+    <div class="touch-left-cluster">
+      <div class="touch-steer-buttons" id="touch-steer-buttons" aria-label="左右转向按键">
+        <button type="button" class="steer-arrow-btn" id="btn-steer-left" data-dir="1" aria-label="向左转">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5L8.5 12l7 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="steer-arrow-btn" id="btn-steer-right" data-dir="-1" aria-label="向右转">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="touch-steer-zone touch-steer-wheel" id="touch-steer-pad" aria-label="虚拟圆形方向盘">
+        <div class="steer-wheel-ring-hint"></div>
+        <div class="steer-wheel-rotor" id="steer-knob">
+          <svg class="steer-wheel-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(248,250,252,0.92)" stroke-width="11" />
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(15,23,42,0.78)" stroke-width="7" />
+            <rect x="56.5" y="4.5" width="7" height="11" rx="3" fill="#fbbf24" />
+            <path d="M16 58 L46 58 M74 58 L104 58 M60 72 L60 106" stroke="rgba(226,232,240,0.88)" stroke-width="8.5" stroke-linecap="round" />
+            <path d="M16 58 L46 58 M74 58 L104 58 M60 72 L60 106" stroke="rgba(30,41,59,0.85)" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="60" cy="60" r="16" fill="#0f172a" stroke="rgba(251,191,36,0.75)" stroke-width="2.2" />
+            <circle cx="60" cy="60" r="5" fill="#fbbf24" />
+          </svg>
+        </div>
+      </div>
+      <button type="button" class="steer-mode-chip" id="btn-steer-mode-quick" title="切换左右键/方向盘">方向盘</button>
+    </div>
+
+    <div class="touch-pedals-zone">
+      <div class="touch-gear-row">
+        <div class="touch-gear-group">
+          <button type="button" class="gear-pill active" id="btn-gear-d"><strong>D</strong><span>前进</span></button>
+          <button type="button" class="gear-pill" id="btn-gear-r"><strong>R</strong><span>倒车</span></button>
+        </div>
+        <button type="button" class="pedal-mini-btn" id="btn-touch-camera">车内</button>
+        <button type="button" class="pedal-mini-btn horn-btn" id="btn-horn">喇叭</button>
+      </div>
+      <div class="touch-pedal-stack" id="touch-pedal-stack">
+        <button type="button" class="pedal-btn brake-btn" id="pedal-brake" data-key="KeyS"><span class="pedal-main">刹车</span><span class="pedal-sub">BRAKE</span></button>
+        <button type="button" class="pedal-btn gas-btn" id="pedal-gas" data-key="KeyW"><span class="pedal-main" id="pedal-gas-label">电门</span><span class="pedal-sub" id="pedal-gas-sub">DRIVE</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下车第一人称街边行走 HUD -->
+  <div class="walk-hud hidden" id="walk-hud">
+    <div class="walk-loc-card">
+      <div class="walk-loc-name" id="walk-loc-name">晴空市街道</div>
+      <div class="walk-loc-sub">街边步行 · 拖动画面环顾四周</div>
+      <div class="walk-loc-stats">
+        <span>精力 <strong id="walk-energy-val">100%</strong></span>
+        <span>·</span>
+        <span>车损 <strong id="walk-damage-val">0%</strong></span>
+      </div>
+    </div>
+    <div class="walk-top-actions">
+      <button class="walk-act-btn" id="btn-walk-photo" title="隐藏全部界面按键，保留人物视角拍照 (P)">拍摄<span class="kbd-hint"> [P]</span></button>
+      <button class="walk-act-btn" id="btn-walk-find-car">找车</button>
+      <button class="walk-act-btn primary" id="btn-walk-board">上车<span class="kbd-hint"> [F]</span></button>
+      <button class="walk-act-btn" id="btn-walk-showroom">展厅</button>
+      <button class="walk-act-btn" id="btn-walk-rest">收车</button>
+    </div>
+    <div class="walk-joy-wrap" id="walk-joy-wrap">
+      <div class="walk-joy-ring">
+        <div class="walk-joy-knob" id="walk-joy-knob"></div>
+      </div>
+      <span class="walk-joy-label">行走</span>
+    </div>
+    <div class="walk-bottom-center">
+      <button class="walk-interact-btn hidden" id="btn-walk-interact">靠近店铺或车辆可交互</button>
+      <div class="walk-hint-pill"><span class="hint-pc">WASD / 左摇杆移动 · 拖动画面转视角 · 走近店铺休息修车、走近充电桩插枪</span><span class="hint-mobile">左摇杆移动 · 拖动空白处环视 · 靠近店铺或车点右侧交互</span></div>
+    </div>
+  </div>
+
+  <!-- 拘留所第一人称服刑 HUD -->
+  <div class="jail-hud hidden" id="jail-hud">
+    <div class="jail-loc-card">
+      <div class="jail-loc-badge">
+        <span class="siren-dot red"></span>
+        <span>晴空市看守所 · 拘留三室</span>
+        <span class="siren-dot blue"></span>
+      </div>
+      <div class="jail-loc-title" id="jail-hud-days">剩余拘留：2 天</div>
+      <div class="jail-loc-sub" id="jail-hud-reason">入狱原因：路口闯红灯（记满 12 分 · 已扣缴违章罚金）</div>
+    </div>
+    <div class="jail-top-actions">
+      <button class="jail-pass-btn" id="btn-jail-pass-day">熄灯熬过今天 (剩 2 天)</button>
+    </div>
+    <div class="walk-joy-wrap" id="jail-joy-wrap">
+      <div class="walk-joy-ring">
+        <div class="walk-joy-knob" id="jail-joy-knob"></div>
+      </div>
+      <span class="walk-joy-label">监室行走</span>
+    </div>
+    <div class="walk-bottom-center">
+      <button class="walk-interact-btn hidden" id="btn-jail-interact">靠近铁床、交规墙贴或铁窗可交互</button>
+      <div class="walk-hint-pill"><span class="hint-pc">WASD / 左摇杆在监室内行走 · 白天可背诵交规或铁窗放风消磨时间 · 需等到 21:00 熄灯后才能上床睡觉</span><span class="hint-mobile">左摇杆行走 · 拖动画面环视 · 靠近物品点右侧按钮交互</span></div>
+    </div>
+  </div>
+
+  <!-- 归家进屋 3D 室内第一人称漫步与休息 HUD -->
+  <div class="home-hud hidden" id="home-hud">
+    <div class="home-loc-card">
+      <div class="home-loc-badge" id="home-hud-tier">温暖归所</div>
+      <div class="home-loc-title" id="home-hud-name">城中村握手楼单间</div>
+      <div class="home-loc-stats">
+        <span>体力 <strong id="home-energy-val">100%</strong></span>
+        <span>·</span>
+        <span>健康 <strong id="home-health-val">100%</strong></span>
+      </div>
+    </div>
+    <div class="home-top-actions">
+      <button class="home-act-btn" id="btn-home-photo" title="隐藏全部界面按键，保留室内人物视角拍照 (P)">拍摄<span class="kbd-hint"> [P]</span></button>
+      <button class="home-act-btn" id="btn-home-leave">出门开车<span class="kbd-hint"> [F]</span></button>
+      <button class="home-act-btn primary" id="btn-home-sleep">上床休息 (进明天)</button>
+    </div>
+    <div class="walk-joy-wrap" id="home-joy-wrap">
+      <div class="walk-joy-ring">
+        <div class="walk-joy-knob" id="home-joy-knob"></div>
+      </div>
+      <span class="walk-joy-label">室内漫步</span>
+    </div>
+    <div class="walk-bottom-center">
+      <button class="walk-interact-btn hidden" id="btn-home-interact">靠近大床、观景窗或房门可交互</button>
+      <div class="walk-hint-pill"><span class="hint-pc">WASD / 左摇杆在屋内漫步 · 拖动画面环顾窗外实景 · 靠近光圈按 F 体验专属家居互动</span><span class="hint-mobile">左摇杆屋内漫步 · 拖动画面看实景 · 靠近光圈点右侧按钮互动</span></div>
+    </div>
+  </div>
+
+  <!-- 轻量提示 Toast -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- 状态预警轻量弹窗提示卡（不打断驾驶，点击按钮才跳转处理） -->
+  <div class="vital-alert-card hidden" id="vital-alert-card" role="status" aria-live="polite">
+    <span class="vital-alert-dot" id="vital-alert-dot"></span>
+    <div class="vital-alert-body">
+      <div class="vital-alert-title" id="vital-alert-title">状态预警</div>
+      <div class="vital-alert-desc" id="vital-alert-desc">请注意及时处理</div>
+    </div>
+    <button type="button" class="vital-alert-btn" id="btn-vital-alert-action">去处理</button>
+    <button type="button" class="vital-alert-close" id="btn-vital-alert-dismiss" title="关闭提示">×</button>
+  </div>
+
+  <!-- 极简拍摄模式：隐藏全部 HUD 按键，只留拍照与退出按钮 -->
+  <div class="photo-flash" id="photo-flash"></div>
+  <div class="photo-mode-bar hidden" id="photo-mode-bar">
+    <button type="button" class="photo-btn primary" id="btn-photo-snap" title="保存当前画面为高清 PNG">拍照</button>
+    <button type="button" class="photo-btn danger" id="btn-photo-exit" title="退出拍摄模式 (P / ESC)">退出</button>
+  </div>
+
+  <!-- 底部视觉小说级手绘立绘对话栏（方案 B 同款！仅偶遇剧情时浮现） -->
+  <div class="vn-stage hidden" id="dilemma-modal">
+    <div class="vn-layout">
+      <!-- 手绘半身白边贴纸立绘 -->
+      <div class="vn-portrait-wrap">
+        <img id="dilemma-avatar" class="vn-portrait-img" src="./assets/portraits/zhang.png" alt="乘客立绘" />
+      </div>
+
+      <!-- 暖米色描边主对话框 -->
+      <div class="vn-dialogue-card">
+        <div class="vn-nameplate" id="dilemma-role">乘客 · 张先生</div>
+        <p class="vn-prompt-text" id="dilemma-prompt"></p>
+        <span class="vn-corner-tri">▼</span>
+      </div>
+
+      <!-- 右侧斜切双箭头选项条 -->
+      <div class="vn-choices-col" id="dilemma-choices"></div>
+    </div>
+  </div>
+
+  <!-- 暖米色描边独立游戏卡片：每日早报 -->
+  <div class="modal-backdrop hidden" id="morning-modal">
+    <div class="indie-card">
+      <div class="indie-pill-tag" id="morning-day-tag">Day 01 / 30 · 晴空早报</div>
+      <h2 class="indie-title" id="morning-title">早高峰全城路网畅通</h2>
+      <p class="indie-desc" id="morning-desc"></p>
+      <div class="indie-highlight-box" id="morning-buff">常规计价</div>
+      <div class="indie-foot-meta">
+        <span id="morning-home-info">当前住所：城中村握手楼单间</span>
+        <span id="morning-goal-info">购房目标：阳光江景大平层</span>
+      </div>
+      <button class="indie-primary-btn" id="btn-start-drive">点火出车 [Enter]</button>
+    </div>
+  </div>
+
+  <!-- 暖米色描边独立游戏卡片：本单送达结算 -->
+  <div class="modal-backdrop hidden" id="settle-modal">
+    <div class="indie-card compact-card">
+      <div class="indie-pill-tag">行程已送达</div>
+      <p class="indie-quote" id="settle-comment">“开得挺稳，辛苦了。”</p>
+      <div class="indie-rows">
+        <div class="indie-row">
+          <span>里程车费</span>
+          <strong id="settle-base">+◈35</strong>
+        </div>
+        <div class="indie-row">
+          <span>服务与房产小费</span>
+          <strong class="plus" id="settle-tip">+◈8</strong>
+        </div>
+        <div class="indie-row hidden" id="settle-skill-row">
+          <span>规范靠边 / 打灯 / 礼让小费</span>
+          <strong class="plus" id="settle-skill">+◈0</strong>
+        </div>
+        <div class="indie-row hidden" id="settle-streak-row">
+          <span>连单冲刺奖励</span>
+          <strong class="plus" id="settle-streak">+◈0</strong>
+        </div>
+        <div class="indie-row hidden" id="settle-weather-row">
+          <span id="settle-weather-label">特殊天气 / 深夜补贴</span>
+          <strong class="plus" id="settle-weather">+◈0</strong>
+        </div>
+        <div class="indie-row hidden" id="settle-pref-row">
+          <span id="settle-pref-label">座舱体验 / 五星口碑奖</span>
+          <strong class="plus" id="settle-pref">+◈0</strong>
+        </div>
+        <div class="indie-row" id="settle-drama-row">
+          <span id="settle-drama-label">乘客额外红包</span>
+          <strong class="plus" id="settle-drama">+◈0</strong>
+        </div>
+        <div class="indie-row">
+          <span>充电折旧分摊</span>
+          <strong class="minus" id="settle-cost">-◈4</strong>
+        </div>
+        <div class="indie-total-row">
+          <span>本单净收入</span>
+          <strong id="settle-net">+◈39</strong>
+        </div>
+      </div>
+      <button class="indie-primary-btn" id="btn-settle-ok">继续听单 [E]</button>
+    </div>
+  </div>
+
+  <!-- 暖米色描边独立游戏卡片：每日收车日记 -->
+  <div class="modal-backdrop hidden" id="day-modal">
+    <div class="indie-card compact-card">
+      <div class="indie-pill-tag" id="day-modal-title">Day 01 · 收车休息</div>
+      <p class="indie-desc" id="day-modal-sub"></p>
+      <div class="indie-rows">
+        <div class="indie-row">
+          <span>今日完成订单</span>
+          <strong id="day-orders">0 单</strong>
+        </div>
+        <div class="indie-row">
+          <span>今日跑车净赚</span>
+          <strong class="plus" id="day-earned">+◈0</strong>
+        </div>
+        <div class="indie-row">
+          <span>房租与物业养护</span>
+          <strong class="minus" id="day-rent">-◈45</strong>
+        </div>
+        <div class="indie-row hidden" id="day-fleet-row">
+          <span id="day-fleet-label">闲置车队代跑分红</span>
+          <strong class="plus" id="day-fleet-gain">+◈0</strong>
+        </div>
+        <div class="indie-row hidden" id="day-loan-row">
+          <span id="day-loan-label">银行车贷分期扣款</span>
+          <strong class="minus" id="day-loan-cost">-◈0</strong>
+        </div>
+        <div class="indie-row hidden" id="day-origin-row">
+          <span id="day-origin-label">身份固定账单</span>
+          <strong class="minus" id="day-origin-cost">-◈0</strong>
+        </div>
+        <div class="indie-row">
+          <span>夜间驻车补电</span>
+          <strong class="plus">已充满 100%</strong>
+        </div>
+      </div>
+      <button class="indie-primary-btn" id="btn-next-day">迎接新的一天</button>
+    </div>
+  </div>
+
+  <!-- 360° 实时旋转 3D 车房奢享展厅 -->
+  <div class="modal-backdrop hidden" id="showroom-modal">
+    <div class="showroom-card">
+      <div class="showroom-top-bar">
+        <div class="showroom-tabs">
+          <button class="sr-tab active" data-srtab="car">酷炫座驾展厅 (11款)</button>
+          <button class="sr-tab" data-srtab="house">梦想置业沙盘 (6套)</button>
+        </div>
+        <div class="showroom-top-right">
+          <span class="sr-wallet">当前存款：<strong>◈<span id="sr-money">260</span></strong></span>
+          <button class="sr-close-btn" id="btn-close-showroom">关闭</button>
+        </div>
+      </div>
+
+      <div class="showroom-body">
+        <!-- 左侧：3D 实时旋转展台 + 属性详情 -->
+        <div class="sr-stage-col">
+          <div class="sr-canvas-wrap">
+            <canvas id="showroom-canvas"></canvas>
+            <span class="sr-tier-tag" id="sr-tier-tag">赛道超跑</span>
+            <button class="sr-doors-btn hidden" id="btn-sr-doors">关上车门</button>
+            <span class="sr-drag-hint">左右拖动可 360° 旋转鉴赏</span>
+          </div>
+
+          <div class="sr-detail-box">
+            <div class="sr-title-row">
+              <h3 id="sr-item-name">赤焰风暴 · 剪刀门纯电超跑</h3>
+              <span class="sr-price-label" id="sr-item-price">◈46,000</span>
+            </div>
+            <p class="sr-desc" id="sr-item-desc"></p>
+            <div class="sr-perk-bar" id="sr-item-perk"></div>
+            <div class="sr-paint-bar hidden" id="sr-paint-bar">
+              <div class="sr-paint-head">
+                <span>车身定制改色喷漆</span>
+                <strong id="sr-paint-name">原厂涂装</strong>
+              </div>
+              <div class="sr-paint-swatches" id="sr-paint-swatches"></div>
+            </div>
+            <div class="sr-stats-grid" id="sr-stats-grid"></div>
+            <div class="sr-action-row">
+              <button class="sr-trial-btn hidden" id="btn-sr-trial">今日免费试驾</button>
+              <button class="sr-loan-btn hidden" id="btn-sr-loan">银行轻车贷</button>
+              <button class="indie-primary-btn" id="btn-sr-action">立即购入</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧：全系列切换目录 -->
+        <div class="sr-catalog-col" id="sr-catalog-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 暖米色描边独立游戏卡片：新档入行人生身份选择 -->
+  <div class="modal-backdrop hidden" id="origin-modal">
+    <div class="indie-card origin-card">
+      <div class="indie-pill-tag">新档开局 · 选择你的入行剧本</div>
+      <h2 class="indie-title">你带着怎样的故事握住方向盘？</h2>
+      <p class="indie-desc">不同出身决定你的起步座驾、存款压力与专属长期特长，目标都是在 30 天内在这座海滨城市安家。</p>
+      <div class="origin-list" id="origin-list"></div>
+    </div>
+  </div>
+
+  <!-- 暖米色描边独立游戏卡片：30天安家结局 -->
+  <div class="modal-backdrop hidden" id="ending-modal">
+    <div class="indie-card">
+      <div class="indie-pill-tag" id="ending-badge">三十日安家结局</div>
+      <h2 class="indie-title" id="ending-title">在晴空市扎下根来</h2>
+      <p class="indie-desc" id="ending-desc"></p>
+      <div class="indie-rows" id="ending-stats"></div>
+      <div class="ending-btn-stack">
+        <button class="indie-primary-btn" id="btn-ending-continue">继续自由跑单</button>
+        <button class="reset-mini-btn" id="btn-ending-restart">开启新档期重新挑战</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻量驾驶按键与操作说明卡片 -->
+  <div class="modal-backdrop hidden" id="controls-modal">
+    <div class="indie-card controls-card">
+      <div class="indie-pill-tag">驾驶指南 · 快捷键与小费技巧</div>
+      <h2 class="indie-title">老司机操作速查</h2>
+      <div class="controls-grid">
+        <div class="ctrl-row ctrl-mobile-only"><span class="ctrl-kbd">左手按键 / 方向盘</span><span>支持滑动换向与一键切换</span></div>
+        <div class="ctrl-row ctrl-mobile-only"><span class="ctrl-kbd">电门 / 刹车</span><span>支持单指滑动无缝切换，D 挡刹停自动驻车不误倒车</span></div>
+        <div class="ctrl-row ctrl-mobile-only"><span class="ctrl-kbd">D / R · 视角 · 喇叭</span><span>一键切换倒挡、车内/追尾视角与鸣笛</span></div>
+        <div class="ctrl-row ctrl-mobile-only"><span class="ctrl-kbd">单指拖动空白处</span><span>驾驶舱左右环视 / 步行环顾四周</span></div>
+        <div class="ctrl-row ctrl-mobile-only"><span class="ctrl-kbd">顶部「手机」与右上角小地图</span><span>抢单、切换派单/外卖/置业/手记与一键导航</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">W A S D / 方向键</span><span>加速、刹车、转向与倒车</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">Space</span><span>拉手刹（雨天制动距离更长）</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">Z / C / X</span><span>左/右转向灯 · 应急双闪警示灯</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">B / L / M / T</span><span>环形车控轮盘 · 车灯 · 电台 · 空调</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">拖拽 / Q E</span><span>车内左右环视（松手回正）· 步行左右转身</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">F</span><span>停稳后下车街边步行 / 靠近店铺或车交互上车</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">P / K</span><span>停车等单（节能待机） · 定速巡航</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">1 2 3 / H</span><span>派单池快捷接单 · 鸣笛催促慢车</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">V / R</span><span>切换追尾/驾驶舱视角 · 卡死回正</span></div>
+        <div class="ctrl-row"><span class="ctrl-kbd">Tab / G</span><span>全城大地图 · 靠边停商铺/进门互动</span></div>
+      </div>
+      <p class="controls-tip">安全红线：闯红灯扣 <b>3 分</b>、高速撞车扣 <b>2 分</b>、市区严重超速（>95km/h，郊区不限速）扣 <b>1 分</b>；驾照 12 分扣光会被交警行政拘留 2~3 天并<b>处 18% 违章罚金（封顶 ◈2,500）</b>！扣分后可点击状态栏「驾照」参与<b>学法减分答题 / 安全培训班</b>，或连续安全跑满 3 单自动恢复 2 分。</p>
+      <button class="indie-primary-btn" id="btn-close-controls">知道了，继续开车</button>
+    </div>
+  </div>
+
+  <!-- 晴空市交管局 · 学法减分 / 驾照积分修复中心 -->
+  <div class="modal-backdrop hidden" id="license-repair-modal">
+    <div class="indie-card license-repair-card">
+      <div class="indie-pill-tag">晴空市交管局 · 12123 学法减分中心</div>
+      <h2 class="indie-title">驾照积分修复</h2>
+      <div class="lr-summary">
+        <div class="lr-score-box">
+          <span>当前驾照剩余</span>
+          <strong id="lr-points-val">12 / 12 分</strong>
+        </div>
+        <div class="lr-streak-box">
+          <span>安全连胜自动回分</span>
+          <strong id="lr-streak-val">0 / 3 单 (+2分)</strong>
+        </div>
+      </div>
+      <div class="lr-section">
+        <div class="lr-sec-head">
+          <strong>① 交规答题「学法减分」（免费 · 答对 +2 分）</strong>
+          <span id="lr-quiz-quota">今日剩余 2/2 次</span>
+        </div>
+        <p class="lr-question" id="lr-quiz-q">加载题目中...</p>
+        <div class="lr-quiz-opts" id="lr-quiz-opts"></div>
+        <div class="lr-feedback hidden" id="lr-quiz-feedback"></div>
+      </div>
+      <div class="lr-section">
+        <div class="lr-sec-head">
+          <strong id="lr-course-title">② 线下安全驾驶速成班（◈80 · 消耗 15% 精力 · 直接 +3 分）</strong>
+          <span id="lr-course-quota">今日剩余 1/1 次</span>
+        </div>
+        <button class="lr-course-btn" id="btn-license-course">报名安全培训班 (+3 分)</button>
+      </div>
+      <button class="indie-primary-btn" id="btn-close-license-repair">返回驾驶</button>
+    </div>
+  </div>
+
+  <!-- 晴空汽修 · 车损导航与道路救援中心 -->
+  <div class="modal-backdrop hidden" id="car-repair-modal">
+    <div class="indie-card license-repair-card">
+      <div class="indie-pill-tag">晴空汽修 · 车损救援中心</div>
+      <h2 class="indie-title">车辆维修与道路救援</h2>
+      <div class="lr-summary">
+        <div class="lr-stat">
+          <span>当前车损</span>
+          <strong id="cr-damage-val">0%</strong>
+        </div>
+        <div class="lr-stat">
+          <span>车况评估</span>
+          <strong id="cr-status-val">车况完好</strong>
+        </div>
+      </div>
+      <div class="lr-section">
+        <div class="lr-sec-head">
+          <strong>方式一 · 导航至最近「晴空汽修厂」</strong>
+          <span class="lr-badge" id="cr-nearest-dist">免费导航</span>
+        </div>
+        <p class="lr-desc" id="cr-shop-hint">开车前往街边「晴空汽修厂」下车精修仅需 ◈35 即可一次清零车损；街边「晴空便利店」也可 ◈24 补护 35% 车损（随座驾档次调整）。</p>
+        <button type="button" class="lr-course-btn" id="btn-cr-nav-shop"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>一键导航最近晴空汽修厂</button>
+      </div>
+      <div class="lr-section">
+        <div class="lr-sec-head">
+          <strong>方式二 · 原地呼叫「道路救援快修」</strong>
+          <span class="lr-badge" id="cr-money-tag">随时可用</span>
+        </div>
+        <p class="lr-desc">无需找店或下车，救援技师原地完成抢修（车损 ≥ 70% 时车速上限会降至 72%）。</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="lr-course-btn" id="btn-cr-roadside-quick"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>快修 -60%（◈55）</button>
+          <button type="button" class="lr-course-btn" id="btn-cr-roadside-full"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>全车清零（◈85）</button>
+        </div>
+        <div class="lr-feedback" id="cr-feedback"></div>
+      </div>
+      <button class="indie-primary-btn" id="btn-close-car-repair">返回驾驶</button>
+    </div>
+  </div>
+
+  <!-- Taxi Life 风格 · 磨砂玻璃环形车控轮盘（按 B 或点顶部「车控」呼出） -->
+  <div class="radial-wheel-overlay hidden" id="radial-wheel-overlay">
+    <div class="radial-wheel" id="radial-wheel">
+      <button type="button" class="rw-node rw-n0" id="rw-ac">
+        <svg class="rw-ico" viewBox="0 0 24 24"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93"/></svg>
+        <span class="rw-lbl">空调</span>
+        <strong class="rw-val" id="rw-ac-val">23.5°C</strong>
+      </button>
+      <button type="button" class="rw-node rw-n1" id="rw-radio">
+        <svg class="rw-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="rw-lbl">电台</span>
+        <strong class="rw-val" id="rw-radio-val">Lo-Fi</strong>
+      </button>
+      <button type="button" class="rw-node rw-n2" id="rw-lights">
+        <svg class="rw-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+        <span class="rw-lbl">车灯</span>
+        <strong class="rw-val" id="rw-lights-val">自动</strong>
+      </button>
+      <button type="button" class="rw-node rw-n3" id="rw-park">
+        <svg class="rw-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3.5a2.5 2.5 0 0 1 0 5H10"/></svg>
+        <span class="rw-lbl">停车等单</span>
+        <strong class="rw-val" id="rw-park-val">关闭</strong>
+      </button>
+      <button type="button" class="rw-node rw-n4" id="rw-cruise">
+        <svg class="rw-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l6-6"/></svg>
+        <span class="rw-lbl">定速巡航</span>
+        <strong class="rw-val" id="rw-cruise-val">关闭</strong>
+      </button>
+      <button type="button" class="rw-node rw-n5" id="rw-hazard">
+        <svg class="rw-ico" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="rw-lbl">双闪灯</span>
+        <strong class="rw-val" id="rw-hazard-val">关闭</strong>
+      </button>
+      <button type="button" class="rw-center" id="rw-center-close" title="点击关闭车控轮盘 (B)">
+        <span class="rw-center-k">CABIN CTRL</span>
+        <strong class="rw-center-t">座舱车控</strong>
+        <span class="rw-center-sub">点击或按 B 关闭</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 晴空快车 · 连续驾驶防疲劳强制休息中心 -->
+  <div class="modal-backdrop hidden" id="fatigue-rest-modal">
+    <div class="indie-card license-repair-card">
+      <div class="indie-pill-tag">晴空快车 · 防疲劳安全监管</div>
+      <h2 class="indie-title">连续驾驶超时 · 请强制休息</h2>
+      <p class="indie-desc" id="fr-desc">为保障行车安全，连续驾驶满 4 小时或精力过低时，平台已暂时停止派单，请选择任意方式恢复状态后再上线。</p>
+      <div class="lr-summary">
+        <div class="lr-stat">
+          <span>连续驾驶时长</span>
+          <strong id="fr-drive-time">4.0 小时</strong>
+        </div>
+        <div class="lr-stat">
+          <span>当前精力</span>
+          <strong id="fr-energy-val">12%</strong>
+        </div>
+      </div>
+      <div class="fr-progress-wrap hidden" id="fr-progress-wrap">
+        <div class="fr-progress-top">
+          <span>靠边拉手刹小憩中，请勿操作车辆…</span>
+          <strong id="fr-progress-sec">6s</strong>
+        </div>
+        <div class="fr-progress-track">
+          <div class="fr-progress-fill" id="fr-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="ending-btn-stack">
+        <button type="button" class="indie-primary-btn" id="btn-fr-nap"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>靠边拉手刹小憩 6 秒（免费 +35% 精力）</button>
+        <button type="button" class="lr-course-btn" id="btn-fr-takeout"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>打开手机点热外卖 / 街边补给</button>
+        <button type="button" class="reset-mini-btn" id="btn-fr-rest-day"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>今日收车回家休息</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 晴空风物图鉴（15处全城自然与海岛地标打卡） -->
+  <div class="modal-backdrop hidden" id="scenic-book-modal">
+    <div class="indie-card scenic-book-card">
+      <div class="indie-pill-tag">晴空风物图鉴 · 打卡领奖</div>
+      <h2 class="indie-title">全城景观探索档案</h2>
+      <div class="lr-summary">
+        <div class="lr-stat">
+          <span>已打卡景点</span>
+          <strong id="sb-progress-val">0 / 15</strong>
+        </div>
+        <div class="lr-stat">
+          <span>全图鉴探索奖</span>
+          <strong id="sb-bonus-val">+◈500</strong>
+        </div>
+      </div>
+      <div class="sb-grid" id="sb-grid"></div>
+      <button class="indie-primary-btn" id="btn-close-scenic-book">返回驾驶</button>
+    </div>
+  </div>
+
+  <!-- 被拘留时的红蓝警灯 + 铁窗合拢过渡动画层 -->
+  <div class="jail-transition-overlay hidden" id="jail-transition-overlay" aria-hidden="true">
+    <div class="jail-trans-siren left"></div>
+    <div class="jail-trans-siren right"></div>
+    <div class="jail-trans-vignette"></div>
+    <div class="jail-bars-gate">
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar"></div>
+      <div class="jail-bar-crossbar top"></div>
+      <div class="jail-bar-crossbar bottom"></div>
+    </div>
+    <div class="jail-trans-banner">
+      <div class="jail-trans-badge">
+        <span class="siren-dot red"></span>
+        <span>晴空市公安交警 · 依法拦停</span>
+        <span class="siren-dot blue"></span>
+      </div>
+      <div class="jail-trans-title" id="jail-trans-title">驾照记满 12 分</div>
+      <div class="jail-trans-sub" id="jail-trans-sub">正在押送至晴空市拘留所...</div>
+    </div>
+  </div>
+
+  <!-- 交警铁骑拦停 · 驾照记满 12 分行政拘留与阶梯封顶违章罚金卡片 -->
+  <div class="modal-backdrop hidden" id="jail-modal">
+    <div class="indie-card jail-card">
+      <div class="jail-siren-bar">
+        <span class="siren-dot red"></span>
+        <span>晴空市公安交警 · 行政拘留与处罚决定书</span>
+        <span class="siren-dot blue"></span>
+      </div>
+      <h2 class="indie-title" id="jail-title">驾照记满 12 分 · 行政拘留与满分学习</h2>
+      <p class="indie-desc" id="jail-desc">因多次严重交通违法，交警铁骑已依法将你拦停并暂扣营运车辆，执行行政拘留与满分学习，同时按比例扣缴违章营运罚金（封顶 ◈2,500）。</p>
+      <div class="indie-rows">
+        <div class="indie-row"><span>主要违法事实</span><strong id="jail-reason">多次闯红灯 / 严重超速</strong></div>
+        <div class="indie-row"><span>行政拘留与学习天数</span><strong class="minus" id="jail-days">2 天</strong></div>
+        <div class="indie-row"><span>违章营运罚金</span><strong class="minus" id="jail-fine">扣罚 18%（封顶 ◈2,500）</strong></div>
+        <div class="indie-row"><span>期满出所状态</span><strong class="plus">驾照重置 12 分 · 电量/精力恢复</strong></div>
+      </div>
+      <button class="indie-primary-btn" id="btn-jail-serve">签字画押 · 进入拘留室服刑</button>
+    </div>
+  </div>
+
+  <!-- 专属全城交互大地图与风景打卡导览弹窗 -->
+  <div class="modal-backdrop hidden" id="world-map-modal">
+    <div class="world-map-card">
+      <div class="wm-header">
+        <div class="wm-title-group">
+          <span class="indie-pill-tag">晴空市全景导览 · 1,227m 环城跨海大地图</span>
+          <h3>全城地图与风景打卡点</h3>
+        </div>
+        <div class="wm-header-actions">
+          <button class="wm-clear-nav-btn hidden" id="btn-wm-clear-nav">清除自由导航</button>
+          <button class="sr-close-btn" id="btn-close-world-map">关闭 [Esc]</button>
+        </div>
+      </div>
+      <div class="wm-body">
+        <div class="wm-canvas-panel">
+          <canvas id="world-map-canvas" width="960" height="620"></canvas>
+          <div class="wm-legend">
+            <span><i style="background:#f472b6"></i>打卡风景</span>
+            <span><i style="background:#f59e0b"></i>我的房产</span>
+            <span><i style="background:#10b981"></i>超充站</span>
+            <span><i style="background:#0ea5e9"></i>当前位置</span>
+          </div>
+          <div class="wm-map-tip">点击地图任意圆点或右侧列表，即可设为导航路线</div>
+        </div>
+        <div class="wm-side-panel">
+          <div class="wm-tabs">
+            <button class="wm-tab active" data-wm-tab="scenic">打卡风景</button>
+            <button class="wm-tab" data-wm-tab="houses">我的房产</button>
+            <button class="wm-tab" data-wm-tab="landmarks">城市地标</button>
+            <button class="wm-tab" data-wm-tab="charge">超充站</button>
+          </div>
+          <div class="wm-list" id="wm-list"></div>
+          <div class="wm-detail-box" id="wm-detail-box">
+            <div class="wm-detail-head">
+              <strong id="wm-sel-name">樱花湖心公园 · 九曲红桥</strong>
+              <span id="wm-sel-dist">距 0m</span>
+            </div>
+            <p id="wm-sel-desc">点击地图或上方景点，即可设为导航开车前往。</p>
+            <div class="wm-action-row">
+              <button class="wm-nav-btn" id="btn-wm-nav"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>设为导航</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 首次启动隐私政策同意弹窗 / 隐私政策正文查看器 -->
+  <div class="modal-backdrop hidden privacy-modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-card privacy-card">
+      <div class="privacy-header">
+        <h2 id="privacy-modal-title">隐私政策与个人信息保护指引</h2>
+        <p class="privacy-meta">生效/更新日期：2026年12月3日 · 开发者：为你闪耀</p>
+      </div>
+      <p class="privacy-lead">欢迎游玩《网约车：下一站，安家》。在开始游戏前，请仔细阅读以下隐私保护说明，了解我们如何处理您的设备与存档信息：</p>
+      <div class="privacy-scroll-box" id="privacy-scroll-box">
+        <h3>一、我们收集的信息</h3>
+        <p>本游戏为本地单机运行游戏，不要求注册账号，不收集您的姓名、手机号、身份证号、精确地理位置、通讯录、相册、麦克风或相机信息。为适配画面渲染与触控操作，游戏仅在本地读取屏幕分辨率与触控能力，不会向外部服务器上传任何个人信息。</p>
+        <h3>二、数据存储与权限说明</h3>
+        <p>您的游戏进度、车辆解锁与资金等存档数据仅保存在设备本地存储（LocalStorage）中，不上传至任何远程服务器。本应用不申请通讯录、相册、定位、麦克风等敏感系统权限。</p>
+        <h3>三、第三方 SDK 与广告说明</h3>
+        <p>本游戏未接入任何第三方广告归因或个人画像追踪 SDK。</p>
+        <h3>四、您的权利与数据删除</h3>
+        <p>您可随时在游戏内通过「清空存档重新开局」重置本地存档，或通过系统设置清除应用数据、卸载应用以彻底删除全部本地存档。</p>
+        <h3>五、未成年人保护</h3>
+        <p>未成年人请在监护人陪同指导下阅读本隐私政策并使用本游戏。</p>
+        <h3>六、联系我们</h3>
+        <p>如您对本隐私政策或个人信息保护有任何疑问，请通过 TapTap 开发者中心「工单」（开发者：为你闪耀）与我们联系。</p>
+      </div>
+      <div class="privacy-declined-box hidden" id="privacy-declined-box">
+        <p>本游戏需使用设备本地存储保存进度并适配屏幕操作；若您不同意本隐私政策，将无法继续进入游戏。</p>
+        <div class="privacy-actions">
+          <button type="button" class="privacy-decline-btn" id="btn-privacy-exit">退出游戏</button>
+          <button type="button" class="primary-btn" id="btn-privacy-reopen">重新查看并同意</button>
+        </div>
+      </div>
+      <div class="privacy-actions" id="privacy-consent-actions">
+        <button type="button" class="privacy-decline-btn" id="btn-privacy-decline">不同意</button>
+        <button type="button" class="primary-btn" id="btn-privacy-agree">同意并继续</button>
+      </div>
+      <div class="privacy-actions hidden" id="privacy-readonly-actions">
+        <button type="button" class="primary-btn" id="btn-privacy-close">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js?v=20261212r23"></script>
+</body>
+</html>
